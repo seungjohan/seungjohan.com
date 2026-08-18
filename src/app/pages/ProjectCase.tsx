@@ -92,7 +92,7 @@ export default function ProjectCase() {
     return (
       <div className="max-w-2xl mx-auto px-6 py-24 text-center">
         <p className="text-gray-500 mb-4">Project not found.</p>
-        <Link to="/projects" className="text-plum hover:text-plum-lt transition-colors underline underline-offset-4 text-sm">
+        <Link to="/projects" className="text-blue hover:text-plum transition-colors underline underline-offset-4 text-sm">
           ← Back to Projects
         </Link>
       </div>
@@ -178,7 +178,7 @@ export default function ProjectCase() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-plum underline underline-offset-4 hover:text-plum-lt transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm text-blue underline underline-offset-4 hover:text-plum transition-colors"
                 >
                   {project.url}
                   <ExternalLink size={13} />

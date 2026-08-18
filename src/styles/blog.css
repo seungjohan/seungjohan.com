@@ -140,29 +140,38 @@
             min-width: 0;
           }
           .prose-content a {
-            color: var(--plum);
+            color: var(--blue);
             text-decoration: underline;
             text-underline-offset: 3px;
             transition: color 0.15s;
           }
-          /* A link already followed goes blue. This is scoped to .prose-content
-             on purpose: it must never reach the nav or the site chrome, where
-             every link is permanently "visited" and the whole header would turn
-             blue. Only links inside a post body carry it, which is the only
-             place the information is useful.
+          /* A link already followed goes navy — a deeper, greyer blue than the
+             --blue it sits next to (dE 26.7, 12.46:1 against --blue's 5.83:1),
+             so "already read" reads as the same colour gone quiet rather than a
+             different colour entirely.
+
+             It used to be --blue itself, which stopped working when links moved
+             from plum to blue: unvisited and visited became the same swatch and
+             the state silently disappeared. If :visited is ever dropped, drop
+             the rule — do not point it back at --blue.
+
+             This is scoped to .prose-content on purpose: it must never reach the
+             nav or the site chrome, where every link is permanently "visited"
+             and the whole header would go navy. Only links inside a post body
+             carry it, which is the only place the information is useful.
 
              :visited can only set colour, background-color, border-color and
              outline-color — browsers restrict the rest to stop pages sniffing
              a reader's history. Colour is all this needs.
 
              Ordering matters: :visited sits after :link and before :hover, so a
-             followed link still turns navy under the cursor. */
+             followed link still turns plum under the cursor. */
           .prose-content a:visited {
-            color: var(--blue);
+            color: var(--navy);
           }
           .prose-content a:hover,
           .prose-content a:visited:hover {
-            color: var(--plum-lt);
+            color: var(--plum);
           }
           /* Bold inside a link takes the link's colour. Without this, a link
              written as [**text**](url) is painted by .prose-content strong and
@@ -528,7 +537,7 @@
           /* Bold and links keep their own colour inside a mark rather than
              inheriting it, matching how they behave everywhere else. */
           .prose-content mark.claim strong { color: inherit; }
-          .prose-content mark.claim a { color: var(--plum-lt); }
+          .prose-content mark.claim a { color: var(--blue); }
           @media (max-width: 640px) {
             .anchor-link-chip {
               left: -2rem;

@@ -25,9 +25,13 @@
    ring came out white and vanished against the page. One dedicated colour is
    the same everywhere and is never either of those.
 
-   This is also the third distinct job blue does on this site. --plum means "you
-   can act", --blue on a visited link means "you already went there", and this
-   means "the keyboard is here right now". None of them collide. */
+   One caveat, recorded when links moved from plum to blue on 18 Aug 2026: the
+   ring and a resting link are now the same --blue. The ring still reads, since
+   it is an outline with its own shape and a 2px offset rather than a text
+   colour, but it no longer carries information the link's own colour does not.
+   Giving it --navy would separate them again while staying inside the album
+   palette. Left as --blue for now because the ring's job is visibility, and
+   --blue is the value that was measured for it. */
 :where(a, button, [role='button'], input, textarea, select, summary):focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 2px;

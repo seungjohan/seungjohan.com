@@ -116,7 +116,7 @@ export default function BlogPost() {
     return (
       <div className="max-w-2xl mx-auto px-6 py-24 text-center">
         <p className="text-gray-500 mb-4">Post not found.</p>
-        <Link to="/blog" className="text-plum hover:text-plum-lt transition-colors underline underline-offset-4 text-sm">
+        <Link to="/blog" className="text-blue hover:text-plum transition-colors underline underline-offset-4 text-sm">
           ← Back to Writing
         </Link>
       </div>

@@ -13,9 +13,12 @@
    Rules this encodes:
    - Every grey is neutral. No warm cast, no cool cast. If a colour looks warm on
      this site it is either the accent or the painting, and both are deliberate.
-   - There is exactly ONE accent: plum. It means "a reader acted or can act" —
-     selection, links, hover and active states. The single deliberate exception
-     is the pull-quote bar, documented at the blockquote rule in blog.css.
+   - Two colours carry meaning, and the split is by STATE, not by element.
+     --blue is the resting colour of a link: "this is a link." --plum is intent:
+     selection, hover, and active states — "you are touching this right now."
+     A link therefore travels blue -> plum on contact. Nothing decorative uses
+     either. The single deliberate exception is the pull-quote bar, documented
+     at the blockquote rule in blog.css.
    - Labels and roles carry no colour. They are --ink-2 grey and are separated by
      size and case instead. This is what --umber used to do.
    - --ink-2 replaces gray-400 for text. gray-400 measured ~2.5:1 on white and
@@ -36,8 +39,8 @@
      substrate is not read as personality, it is read as a condition, and the
      posts here run 12 minutes. #204173 would also have cost 18.04:1 -> 10.17:1.
 
-     The album is already carried by the accent (--plum), the hover (--plum-lt)
-     and the mark (--gold), which is where a reader actually notices it.
+     The album is already carried by the link (--blue), the hover (--plum) and
+     the mark (--gold), which is where a reader actually notices it.
 
      A first pass offered #15171b and #11171f as "subtle" and "album strength".
      Both were mistakes: holding lightness at 10% to protect contrast made the
@@ -49,8 +52,13 @@
   --ink: #16161a;
   --ink-2: #5f5f68;
   --rule: #e4e4e8;
-  /* The accent, in three weights. --select is the highlight a reader makes by
-     dragging; --plum carries link text; --plum-lt is the hover.
+  /* --select is the highlight a reader makes by dragging. --plum is the intent
+     colour: it carries hover and active states, and it is what a link becomes
+     under the cursor. Link text at rest is --blue, in the album-blue block below.
+
+     --plum-lt is currently UNUSED. It was the link hover back when links rested
+     on --plum, and it is kept defined so that swap can be reversed in one line
+     rather than re-derived. Do not reach for it in new code.
 
      Provenance. --plum is derived from the sleeve of 유재하's 1987 album
      '사랑하기 때문에'. A k-means pass over the cover art returned #be7faa at
@@ -70,28 +78,40 @@
      (coffee +19.1, umber +16.6, beige +12.1) and this measures b* -14.6, on
      the cool side of neutral. The owner rejects warm palettes; this passes.
 
-     Hover direction. --plum-lt is NOT a shade of --plum. It is #2a3255, the
-     navy measured off the album's CD portrait, so hovering travels 90° of hue
-     and lands on a different colour rather than a darker version of the same
-     one. That is deliberate: on the record, blue is the field and the mauve is
-     the transition that sits on top of it, so moving mauve → navy on contact
-     reproduces the relationship instead of just dimming it. It measures
-     12.46:1, comfortably darker than --plum's 5.8:1, so the direction of travel
-     still reads as "pressed" even with the hue shift.
+     Hover direction. A link travels --blue (h220) → --plum (h319) on contact:
+     99° of hue, and almost no change in luminance (5.83:1 → 5.81:1). That is
+     the unusual part and it is deliberate. The two were compared pinned to the
+     same contrast so hue was the only variable, which means hover reads as a
+     change of COLOUR rather than a dimming or a brightening. On the record this
+     is the real relationship — blue is the field, mauve is what sits on top of
+     it — so hovering reproduces the sleeve instead of just darkening a swatch.
 
-     If the hue shift is ever unwanted, the same-hue ladder holding h319/32% is
-     #83436f 7.0:1, #743b62 8.3:1, #623253 10.0:1. #743b62 was live briefly and
-     is the closest same-hue equivalent.
+     The cost of matched luminance: in greyscale, and for a reader with severe
+     blue-yellow deficiency, rest and hover are nearly the same value. The
+     underline is what carries the affordance in that case, which is why prose
+     links stay underlined and must not be un-underlined for style.
 
-     Rejected, deliberately recorded. The album's blue #4364a5 (h220, 5.8:1)
-     was the other finalist and is the more faithful choice — it is lifted off
-     the cover unmodified, and it forms an exact 180° complement with the
-     sleeve's gold #fac255, which mauve does not (81°). It was passed over
-     because a blue link is the web's default and the owner's stated problem
-     was that the site read as generic. Also measured and rejected: periwinkle
-     #5e5f9e (h239), smoke #755d78 (h292, the 50/50 blend where the cover's
-     blue crosses its coral). All four were compared pinned to the same 5.8:1
-     so that hue was the only variable. */
+     If hover ever needs to darken as well as shift, the same-hue plum ladder is
+     #83436f 7.0:1, #743b62 8.3:1, #623253 10.0:1.
+
+     Reversed on 18 Aug 2026, and the original reasoning is kept because it is
+     the one argument against the colour now in use. The album's blue #4364a5
+     (h220, 5.83:1) was the other finalist here and always the more faithful
+     choice — lifted off the cover unmodified, and an exact 180° complement with
+     the sleeve's gold #fac255, which mauve does not manage (81°). It was passed
+     over on the grounds that a blue link is the web's default and the owner's
+     stated problem was that the site read as generic.
+
+     It now carries link text anyway, with plum moved to hover. The generic-blue
+     risk is real and unresolved by measurement — it is a taste call the owner
+     made deliberately. What offsets it: the hover is mauve, which no default
+     blue-link site does, so the pairing is still particular to this palette.
+
+     Also measured and rejected for the accent: periwinkle #5e5f9e (h239), smoke
+     #755d78 (h292, the 50/50 blend where the cover's blue crosses its coral).
+     All four were compared pinned to the same 5.8:1 so hue was the only
+     variable. To go back to plum links: --prose-content a to --plum, its hover
+     to --plum-lt, and :visited to --blue. */
   --select: #f0e2ec;
   --plum: #954c7e;
   --plum-lt: var(--navy);
@@ -114,18 +134,22 @@
 
   /* ── Album blue ──────────────────────────────────────────────────────────
      Blue is the field on the record — 41.6% of the 1987 sleeve, the ground
-     everything else sits on. It is deliberately kept OUT of resting text, so
-     that --plum remains the only colour meaning "you can act". Blue's jobs are
-     all things --plum cannot say:
+     everything else sits on. On this site it plays the same role: it is the
+     resting state that other colours act upon.
 
-       --navy       filled areas (buttons, active pills) and the link hover.
-                    This is blue playing the field role it plays on the cover.
-                    Filled controls read as clickable from their shape, so a
-                    blue fill cannot compete with the accent. White on it is
-                    12.46:1. Buttons still go to --plum on hover, unchanged.
-       --blue       ":visited" and focus rings. Both are states --plum cannot
-                    express: "you already went there", and "the keyboard is
-                    here right now". 5.83:1 on --paper.
+       --navy       filled areas (buttons, active pills), and ":visited" in post
+                    bodies. This is blue playing the field role it plays on the
+                    cover. Filled controls read as clickable from their shape.
+                    White on it is 12.46:1. Buttons go to --plum on hover.
+       --blue       link text at rest, and focus rings. 5.83:1 on --paper.
+
+                    NOTE these two now share a colour, which they did not before
+                    links moved to blue. A focused link shows a --blue ring
+                    around --blue text. The ring is still visible — it is an
+                    outline with its own shape and a 2px offset — but it no
+                    longer says anything the resting colour does not. If that
+                    matters, the ring wants its own value; --navy is the obvious
+                    candidate and is already distinct from both link states.
        --blue-rule  the {quote=line} rules
        --blue-line  the {quote=box} border
        --blue-pale  inline <code> and the {quote=box} fill

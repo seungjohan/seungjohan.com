@@ -426,7 +426,7 @@ export default function Projects() {
             </p>
             <button
               onClick={() => setSearchParams({})}
-              className="text-sm text-plum hover:text-plum-lt transition-colors underline underline-offset-4"
+              className="text-sm text-blue hover:text-plum transition-colors underline underline-offset-4"
             >
               Clear filter
             </button>
