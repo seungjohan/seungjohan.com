@@ -43,9 +43,10 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        {/* Raster, not the traced SVG. The source artwork is 17k paths / 9.4MB and
-            was downloaded on every page view to render at 32px. Original kept at
-            src/imports/brand/favicon-source.svg. */}
+        {/* Raster, not the traced SVG. The artwork was 17k paths / 9.4MB and was
+            downloaded on every page view to render at 32px. The source is now kept
+            as src/imports/brand/favicon-source.png, 1468x1468 — the trace was a
+            photograph expressed as polygons, so nothing scalable was lost. */}
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
         <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
         {/* Newsreader for reading, Instrument Sans for interface. See
