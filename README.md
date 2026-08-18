@@ -54,6 +54,12 @@ docs/                 Project docs and engineering notes
 
 ### Stages before pushing for confirmation
 
+Requires Node 22 (see `.nvmrc`).
+
+```
+npm run check
+```
+
 Nothing ships until that passes. It runs three gate stages, any of which can fail
 the build:
 
