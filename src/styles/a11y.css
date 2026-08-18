@@ -17,9 +17,19 @@
 
 /* ─── Focus visibility ────────────────────────────────────────────────────────
    The only focus-related rule previously in the codebase was `outline-none` on
-   the search input. Keyboard users had no visible focus anywhere. */
+   the search input. Keyboard users had no visible focus anywhere.
+
+   The ring is --blue, not currentColor. currentColor fixed the missing-focus
+   bug but failed in two specific ways: on a --plum link the ring came out plum,
+   so focus was hard to distinguish from hover; and on a dark filled button the
+   ring came out white and vanished against the page. One dedicated colour is
+   the same everywhere and is never either of those.
+
+   This is also the third distinct job blue does on this site. --plum means "you
+   can act", --blue on a visited link means "you already went there", and this
+   means "the keyboard is here right now". None of them collide. */
 :where(a, button, [role='button'], input, textarea, select, summary):focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--blue);
   outline-offset: 2px;
   border-radius: 2px;
 }

@@ -60,8 +60,8 @@ export default function Blog() {
           onClick={() => setSearchParams({})}
           className={`px-4 py-1.5 rounded-full text-sm transition-colors border ${
             selectedTags.length === 0
-              ? 'bg-black text-white border-black'
-              : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'
+              ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
+              : 'bg-white text-gray-600 border-gray-200 hover:border-plum hover:text-plum'
           }`}
         >
           All
@@ -72,8 +72,8 @@ export default function Blog() {
             onClick={() => toggleTag(tag)}
             className={`px-4 py-1.5 rounded-full text-sm transition-colors border ${
               selectedTags.includes(tag)
-                ? 'bg-black text-white border-black'
-                : 'bg-white text-gray-600 border-gray-200 hover:border-gray-400'
+                ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
+                : 'bg-white text-gray-600 border-gray-200 hover:border-plum hover:text-plum'
             }`}
           >
             {tag}

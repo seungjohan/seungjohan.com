@@ -89,7 +89,7 @@ export default function Home() {
             <div className="flex items-center gap-7 text-[0.9375rem]">
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 bg-ink text-paper font-medium
+                className="inline-flex items-center gap-2 bg-navy text-paper font-medium
                            px-5 py-3 rounded-sm hover:bg-plum transition-colors"
               >
                 My work →

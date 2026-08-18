@@ -200,6 +200,10 @@ function renderInlineMarkdown(value: string) {
   return escapeHtml(value)
     .replace(/\\_/g, '_')
     .replace(/`([^`]+)`/g, '<code>$1</code>')
+    // {mark=...} is the claim highlight. It runs before bold/italic/links so
+    // those still resolve inside a marked run. Deliberately non-greedy on '}'
+    // so two marks in one paragraph do not merge into one.
+    .replace(/\{mark=([^}]+)\}/g, '<mark class="claim">$1</mark>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/__([^_]+)__/g, '<strong>$1</strong>')
     .replace(/(?<![\w*])_([^_\n]+?)_(?![\w*])/g, '<em>$1</em>')

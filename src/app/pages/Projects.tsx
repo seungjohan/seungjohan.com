@@ -96,7 +96,7 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.55, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
-      className="border border-gray-200 rounded-2xl overflow-hidden hover:border-gray-300 transition-colors"
+      className="border border-gray-200 rounded-2xl overflow-hidden hover:border-plum transition-colors"
       style={{ scrollMarginTop: '90px' }}
     >
       {/* Cover image — the Link wraps ONLY the image. The gallery controls are
@@ -192,8 +192,8 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
               onClick={() => onTagClick(tag)}
               className={`px-3 py-1 rounded-full text-xs transition-colors border ${
                 selectedTags.includes(tag)
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-gray-500 border-gray-200 hover:border-gray-400 hover:text-plum'
+                  ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
+                  : 'bg-white text-gray-500 border-gray-200 hover:border-plum hover:text-plum'
               }`}
             >
               {tag}
@@ -394,8 +394,8 @@ export default function Projects() {
               onClick={() => setTag(kw)}
               className={`px-4 py-1.5 rounded-full border transition-colors ${
                 selectedTags.includes(kw)
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-gray-500 border-gray-200 hover:border-gray-400 hover:text-plum'
+                  ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
+                  : 'bg-white text-gray-500 border-gray-200 hover:border-plum hover:text-plum'
               }`}
               style={{ fontSize: '0.8rem' }}
             >
@@ -535,8 +535,8 @@ export default function Projects() {
           <div className="flex flex-wrap gap-3">
             <a
               href="mailto:seungjohan.kr@gmail.com"
-              className="inline-flex items-center gap-2 px-5 py-2.5 bg-black text-white
-                         rounded-full text-sm hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-navy text-white
+                         rounded-full text-sm hover:bg-plum transition-colors"
             >
               <Mail size={14} />
               Email Me
@@ -546,7 +546,7 @@ export default function Projects() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-2.5 border border-gray-200
-                         text-gray-700 rounded-full text-sm hover:border-gray-400 transition-colors"
+                         text-gray-700 rounded-full text-sm hover:border-plum hover:text-plum transition-colors"
             >
               <Linkedin size={14} />
               LinkedIn

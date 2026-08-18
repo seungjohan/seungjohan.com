@@ -52,13 +52,7 @@ scripts/              Build-time scripts (sitemap generation, asset verification
 docs/                 Project docs and engineering notes
 ```
 
-### Before pushing or deploying
-
-Requires Node 22 (see `.nvmrc`).
-
-```
-npm run check
-```
+### Stages before pushing for confirmation
 
 Nothing ships until that passes. It runs three gate stages, any of which can fail
 the build:

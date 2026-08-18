@@ -5,9 +5,23 @@
              space above a section > space between paragraphs > space between lines.
              Previously heading-top-gap-h2 (2rem) was smaller than one line of leading
              (1.8 x 1.125rem = 2.025rem), which inverted the top of that ladder and made
-             a section break the weakest visual signal in the article. */
+             a section break the weakest visual signal in the article.
+
+             Body size is 19px, matching Substack, measured rather than assumed: three
+             publications (Astral Codex Ten, The Pragmatic Engineer, Slow Boring) all
+             ship 19px/1.60 in a 728px column, including one that swapped in its own
+             serif. This site pairs that size with slightly looser leading (1.65) in a
+             720px column. Measured line length is 78 characters against Substack's 82:
+             Instrument Sans sets wider than SF Pro Display at the same size. At 18px
+             this site measured exactly 82, so moving to 19px traded line length for
+             type size rather than gaining both.
+
+             Note --blog-paragraph-gap is a fixed rem and does not scale with the body
+             size, so the gap-to-leading ratio moved 0.92 -> 0.87 when body went 18 ->
+             19px. That is deliberate and still well clear of Substack's 0.72. If the
+             gap should hold exactly 0.92, it goes to 1.8rem. */
           .prose-content {
-            --blog-body-size: 1.125rem;
+            --blog-body-size: 1.1875rem;
             --blog-line-height: 1.65;
             --blog-paragraph-gap: 1.7rem;
             --blog-heading-top-gap-h2: 4.5rem;
@@ -20,17 +34,24 @@
             --blog-caption-gap-bottom: 1.15rem;
           }
           /* Leading tightens as size grows. The ladder used to run the other way
-             (small 1.72 -> xlarge 1.92), which made the largest text the airiest. */
+             (small 1.72 -> xlarge 1.92), which made the largest text the airiest.
+             The sizes were rebuilt when body went 18px -> 19px: `large` was
+             1.16rem (18.6px), which is BELOW a 19px regular, so the directive
+             would have inverted. It was already broken at 18px, sitting 0.6px
+             above regular where nobody could see it. Now 16 / 19 / 21 / 22px.
+             xlarge stops at 22px rather than 24px so it stays under h3 (24px);
+             the two differ only in weight, so tying them would blur the
+             distinction between a large paragraph and a subsection. */
           .prose-content .blog-text-small {
-            --blog-body-size: 0.96rem;
+            --blog-body-size: 1rem;
             --blog-line-height: 1.72;
           }
           .prose-content .blog-text-large {
-            --blog-body-size: 1.16rem;
+            --blog-body-size: 1.3125rem;
             --blog-line-height: 1.6;
           }
           .prose-content .blog-text-xlarge {
-            --blog-body-size: 1.28rem;
+            --blog-body-size: 1.375rem;
             --blog-line-height: 1.55;
           }
           .prose-content p {
@@ -124,7 +145,23 @@
             text-underline-offset: 3px;
             transition: color 0.15s;
           }
-          .prose-content a:hover {
+          /* A link already followed goes blue. This is scoped to .prose-content
+             on purpose: it must never reach the nav or the site chrome, where
+             every link is permanently "visited" and the whole header would turn
+             blue. Only links inside a post body carry it, which is the only
+             place the information is useful.
+
+             :visited can only set colour, background-color, border-color and
+             outline-color — browsers restrict the rest to stop pages sniffing
+             a reader's history. Colour is all this needs.
+
+             Ordering matters: :visited sits after :link and before :hover, so a
+             followed link still turns navy under the cursor. */
+          .prose-content a:visited {
+            color: var(--blue);
+          }
+          .prose-content a:hover,
+          .prose-content a:visited:hover {
             color: var(--plum-lt);
           }
           /* Bold inside a link takes the link's colour. Without this, a link
@@ -234,9 +271,14 @@
               padding: 0.85rem 1rem;
             }
           }
+          /* The quote bar is the one structural mark that carries the accent.
+             It is a documented exception to "purple means clickable": a pulled
+             quote is the author raising their voice, and it is rare enough on a
+             page that the accent still reads as an event. Was #d1d5db, a grey
+             that belonged to no palette. */
           .prose-content blockquote {
             position: relative;
-            border-left: 2px solid #d1d5db;
+            border-left: 2px solid var(--plum);
             padding: 0.15rem 0 0.15rem 1rem;
             margin: 1.5rem 0;
             background: transparent;
@@ -248,17 +290,22 @@
           .prose-content blockquote p:last-child {
             margin-bottom: 0;
           }
+          /* The three quote variants split by whose voice is speaking.
+             {quote=normal} keeps the --plum bar: that is the author raising
+             their own voice. line, box and marks go blue, for quoting someone
+             else. Before this they ran on #d1d5db, #e5e7eb and #fafafa —
+             greys that belonged to no palette and carried no meaning. */
           .prose-content .blog-quote-line {
             border-left: 0;
-            border-top: 1px solid #d1d5db;
-            border-bottom: 1px solid #d1d5db;
+            border-top: 1px solid var(--blue-rule);
+            border-bottom: 1px solid var(--blue-rule);
             padding: 1.15rem 0;
             margin: 1.75rem 0;
           }
           .prose-content .blog-quote-box {
-            border: 1px solid #e5e7eb;
+            border: 1px solid var(--blue-line);
             border-radius: 0.5rem;
-            background: #fafafa;
+            background: var(--blue-pale);
             padding: 1.15rem 1.25rem;
             margin: 1.75rem 0;
           }
@@ -270,7 +317,7 @@
           .prose-content .blog-quote-marks::before,
           .prose-content .blog-quote-marks::after {
             position: absolute;
-            color: #d1d5db;
+            color: var(--blue-rule);
             font-family: var(--font-serif-stack);
             font-size: 3.25rem;
             line-height: 1;
@@ -332,6 +379,23 @@
             text-align: center;
             margin: var(--blog-caption-gap-top) auto var(--blog-caption-gap-bottom);
             max-width: 42rem;
+          }
+          /* Captions take NO accent colour, at rest or on hover. Every caption
+             here is a photo credit — "Photo by X on Unsplash" — which is an
+             attribution the reader rarely wants and never needs pulled out of
+             the page. Colouring those would spend the accent on the least
+             important text in the post and put a row of purple under every
+             image. The underline is kept so they are still identifiably links
+             without relying on colour. */
+          .prose-content figcaption a,
+          .prose-content .blog-standalone-caption a,
+          .prose-content figcaption a:hover,
+          .prose-content .blog-standalone-caption a:hover,
+          .prose-content figcaption a:visited,
+          .prose-content .blog-standalone-caption a:visited {
+            color: inherit;
+            text-decoration: underline;
+            text-underline-offset: 2px;
           }
           .prose-content .blog-image-group {
             margin: var(--blog-image-gap-top) 0;
@@ -426,8 +490,11 @@
             font-size: 0.75rem;
             margin-top: 0.35rem;
           }
+          /* Code is definitionally not clickable, so a blue tint here can never
+             be mistaken for a link. Was #f3f4f6, another unowned grey. Ink on
+             this measures 16.50:1. */
           .prose-content code {
-            background: #f3f4f6;
+            background: var(--blue-pale);
             border-radius: 0.25rem;
             padding: 0.1rem 0.25rem;
             font-size: 0.9em;
@@ -438,6 +505,30 @@
             font-style: italic;
           }
           .prose-content strong { font-weight: 600; color: #111827; }
+
+          /* The claim mark — {mark=...} in the source. This is the site's one
+             piece of emphasis that is neither bold nor a link, reserved for the
+             single sentence a post is actually arguing. Gold rather than the
+             accent on purpose: --plum means "clickable", and a highlight is not
+             clickable, so reusing it here would make the accent ambiguous.
+
+             The text stays --ink, which measures 11.10:1 on --gold. The box-
+             shadow is a bleed, not a border: it pads the highlight horizontally
+             without adding layout width, so a marked run does not reflow the
+             line it sits on. Marks do not nest and there should rarely be more
+             than one in a post; if a page has several, the claim is not sharp
+             enough yet. */
+          .prose-content mark.claim {
+            background: var(--gold);
+            color: var(--ink);
+            padding: 1px 0;
+            box-shadow: 0 0 0 2px var(--gold);
+            border-radius: 1px;
+          }
+          /* Bold and links keep their own colour inside a mark rather than
+             inheriting it, matching how they behave everywhere else. */
+          .prose-content mark.claim strong { color: inherit; }
+          .prose-content mark.claim a { color: var(--plum-lt); }
           @media (max-width: 640px) {
             .anchor-link-chip {
               left: -2rem;
