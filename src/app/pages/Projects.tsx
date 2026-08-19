@@ -265,7 +265,7 @@ export default function Projects() {
         {/* Label */}
         <p
           className="text-gray-400 mb-6"
-          style={{ fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase' }}
+          style={{ fontSize: '0.75rem', letterSpacing: '0.14em', textTransform: 'uppercase' }}
         >
           Product Manager Portfolio
         </p>
@@ -313,7 +313,7 @@ export default function Projects() {
               </p>
               <p
                 className="text-gray-500 uppercase"
-                style={{ fontSize: '0.65rem', letterSpacing: '0.1em' }}
+                style={{ fontSize: '0.75rem', letterSpacing: '0.1em' }}
               >
                 {s.label}
               </p>
@@ -478,7 +478,7 @@ export default function Projects() {
               </p>
               <p
                 className="text-gray-500 uppercase leading-tight"
-                style={{ fontSize: '0.65rem', letterSpacing: '0.1em' }}
+                style={{ fontSize: '0.75rem', letterSpacing: '0.1em' }}
               >
                 {s.label}
               </p>

@@ -63,7 +63,7 @@ export default function Home() {
       <section className="pt-20 pb-20 md:pt-24 md:pb-24">
         <div className="grid md:grid-cols-[1fr_20rem] gap-10 md:gap-14 items-start">
           <div>
-            <p className="flex items-center gap-3 text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-2 mb-6">
+            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-2 mb-6">
               Product Manager · Seoul, Korea
               <span aria-hidden className="flex-1 max-w-32 h-px bg-rule" />
             </p>
@@ -119,7 +119,7 @@ export default function Home() {
           reader nothing that the sentence does not. */}
       <section className="py-16 border-t border-rule">
         <div className="flex items-baseline justify-between gap-8 mb-10">
-          <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-2">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2">
             Projects
           </h2>
           <Link to="/projects" className="text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
@@ -141,7 +141,7 @@ export default function Home() {
                 {project.year}
               </span>
             </div>
-            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-2 mt-2 mb-2.5">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2 mt-2 mb-2.5">
               {project.role}
             </p>
             <p className="font-serif text-[1.0625rem] leading-relaxed text-ink-2 max-w-2xl">
@@ -158,7 +158,7 @@ export default function Home() {
           block is what gives the page a change of rhythm. */}
       <section className="py-16 border-t border-rule">
         <div className="flex items-baseline justify-between gap-8 mb-10">
-          <h2 className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-2">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2">
             Writing
           </h2>
           <Link to="/blog" className="text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
@@ -178,7 +178,7 @@ export default function Home() {
                              transition-transform duration-500 ease-out group-hover:scale-[1.035]"
                 />
               </div>
-              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-2 mb-2">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2 mb-2">
                 {formatDate(post.date)}
                 {post.tags[0] ? ` · ${post.tags[0]}` : ''}
               </p>
