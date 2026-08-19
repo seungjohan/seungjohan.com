@@ -60,9 +60,31 @@
             margin-bottom: var(--blog-paragraph-gap);
             font-size: var(--blog-body-size);
           }
+          /* Section headings inside a post are serif, matching the article title
+             above them and every other display heading on the site. They were
+             sans: .prose-content sets no font-family, so they silently inherited
+             Instrument Sans from body while the <h1> directly above carried
+             font-serif. A reader saw one typeface for the post title and another
+             for every heading under it.
+             Weight is 600, not 700. The article title above these is 400, so at
+             700 a section heading outweighed the title it sits under and the
+             smaller element shouted louder. That was invisible while the two
+             were different typefaces.
+
+             .anchor-heading-text carries the same weight and must move with
+             these: it is nested inside the heading and overrides it, so setting
+             h2/h3/h4 alone changes nothing a reader can see.
+
+             Body copy stays sans on purpose — serif headings over a sans body is
+             the pairing the rest of the site already uses. */
+          .prose-content h2,
+          .prose-content h3,
+          .prose-content h4 {
+            font-family: var(--font-serif-stack);
+          }
           .prose-content h2 {
             font-size: 1.875rem;
-            font-weight: 700;
+            font-weight: 600;
             color: #111827;
             margin-top: var(--blog-heading-top-gap-h2);
             margin-bottom: var(--blog-heading-bottom-gap);
@@ -71,7 +93,7 @@
           }
           .prose-content h3 {
             font-size: 1.5rem;
-            font-weight: 700;
+            font-weight: 600;
             color: #111827;
             margin-top: var(--blog-heading-top-gap-h3);
             margin-bottom: calc(var(--blog-heading-bottom-gap) - 0.1rem);
@@ -80,7 +102,7 @@
           }
           .prose-content h4 {
             font-size: 1.3125rem;
-            font-weight: 700;
+            font-weight: 600;
             color: #111827;
             margin-top: var(--blog-heading-top-gap-h4);
             margin-bottom: calc(var(--blog-heading-bottom-gap) - 0.2rem);
@@ -183,7 +205,7 @@
           .prose-content .anchor-heading .anchor-heading-text {
             color: inherit;
             text-decoration: none;
-            font-weight: 700;
+            font-weight: 600;
             transition: color 0.15s;
           }
           .prose-content .anchor-heading .anchor-heading-text:hover {

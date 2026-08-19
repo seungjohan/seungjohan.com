@@ -141,7 +141,7 @@ export default function Home() {
                 {project.year}
               </span>
             </div>
-            <p className="text-xs font-medium uppercase tracking-[0.05em] text-ink-2 mt-2 mb-2.5">
+            <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-2 mt-2 mb-2.5">
               {project.role}
             </p>
             <p className="font-serif text-[1.0625rem] leading-relaxed text-ink-2 max-w-2xl">
@@ -178,7 +178,7 @@ export default function Home() {
                              transition-transform duration-500 ease-out group-hover:scale-[1.035]"
                 />
               </div>
-              <p className="text-[0.6875rem] uppercase tracking-[0.1em] text-ink-2 mb-2">
+              <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-ink-2 mb-2">
                 {formatDate(post.date)}
                 {post.tags[0] ? ` · ${post.tags[0]}` : ''}
               </p>

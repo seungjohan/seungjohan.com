@@ -24,7 +24,7 @@ function hasText(value: string | undefined): value is string {
 function Heading({ children }: { children: string }) {
   return (
     <h2
-      className="text-gray-900 mb-4"
+      className="font-serif text-gray-900 mb-4"
       style={{ fontSize: '1.15rem', fontWeight: 500, letterSpacing: '-0.01em', scrollMarginTop: '100px' }}
       id={children.toLowerCase().replace(/\s+/g, '-')}
     >

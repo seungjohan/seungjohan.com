@@ -61,7 +61,7 @@ export default function About() {
       <div>
         <h1
           className="font-serif text-gray-900 mb-1"
-          style={{ fontSize: 'clamp(1.6rem, 3vw, 2.2rem)', fontWeight: 400, letterSpacing: '-0.02em' }}
+          style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 400, letterSpacing: '-0.02em' }}
         >
           Seungjo Han
         </h1>
@@ -75,7 +75,7 @@ export default function About() {
           </p>
           {aboutSections.map((section) => (
             <section key={section.title} className="space-y-3">
-              <h2 className="font-serif text-gray-900" style={{ fontSize: '1.15rem', fontWeight: 400 }}>
+              <h2 className="font-serif text-gray-900" style={{ fontSize: '1.15rem', fontWeight: 500 }}>
                 {section.title}
               </h2>
               <p>{section.body}</p>

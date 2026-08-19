@@ -131,7 +131,7 @@ export default function ProjectCase() {
           <h1
             className="font-serif text-gray-900 mb-4"
             style={{
-              fontSize: 'clamp(1.8rem, 4vw, 2.8rem)',
+              fontSize: 'clamp(1.8rem, 4vw, 2.6rem)',
               fontWeight: 400,
               lineHeight: 1.15,
               letterSpacing: '-0.02em',

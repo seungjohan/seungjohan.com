@@ -268,10 +268,10 @@ export default function Projects() {
 
         {/* Headline */}
         <motion.h1
-          className="text-gray-900 mb-5"
+          className="font-serif text-gray-900 mb-5"
           style={{
             fontSize: 'clamp(2.2rem, 5.5vw, 3.8rem)',
-            fontWeight: 300,
+            fontWeight: 400,
             lineHeight: 1.08,
             letterSpacing: '-0.03em',
           }}
