@@ -333,7 +333,7 @@ export default function ProjectCase() {
           {images.length > 1 && (
             <>
               <button
-                className="absolute left-5 top-1/2 -translate-y-1/2 text-white/90 hover:text-white"
+                className="on-media absolute left-5 top-1/2 -translate-y-1/2 text-white/90 hover:text-white"
                 aria-label="Previous image"
                 onClick={e => {
                   e.stopPropagation();
@@ -343,7 +343,7 @@ export default function ProjectCase() {
                 <ChevronLeft size={28} />
               </button>
               <button
-                className="absolute right-5 top-1/2 -translate-y-1/2 text-white/90 hover:text-white"
+                className="on-media absolute right-5 top-1/2 -translate-y-1/2 text-white/90 hover:text-white"
                 aria-label="Next image"
                 onClick={e => {
                   e.stopPropagation();
