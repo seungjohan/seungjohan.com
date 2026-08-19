@@ -203,7 +203,11 @@ export default function Home() {
         >
           Building something where ambiguity is the hard part? I&rsquo;d like to hear about it.
         </h2>
-        <div className="flex flex-wrap gap-6 text-[0.9375rem]">
+        {/* Stacked below sm: the three links total ~315px plus gaps, which does
+            not fit a 375px screen, so wrapping orphaned GitHub onto a line of
+            its own. A deliberate column reads better than an accidental 2+1 and
+            separates the tap targets. */}
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 text-[0.9375rem]">
           <a
             href="mailto:seungjohan.kr@gmail.com"
             className="text-ink border-b border-rule pb-0.5 hover:text-plum hover:border-plum transition-colors"
