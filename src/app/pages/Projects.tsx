@@ -145,7 +145,7 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
                          flex items-center justify-center w-11 h-11 text-white"
               aria-label="Previous image"
             >
-              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-200">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-black/20 hover:bg-black/40 transition-colors duration-200">
                 <ChevronLeft size={15} />
               </span>
             </button>
@@ -156,7 +156,7 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
                          flex items-center justify-center w-11 h-11 text-white"
               aria-label="Next image"
             >
-              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-black/20 hover:bg-black/40 transition-all duration-200">
+              <span className="flex items-center justify-center w-7 h-7 rounded-full bg-black/20 hover:bg-black/40 transition-colors duration-200">
                 <ChevronRight size={15} />
               </span>
             </button>
@@ -176,7 +176,7 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
                 className="on-media flex items-center justify-center w-6 h-11"
               >
                 <span
-                  className="block rounded-full transition-all duration-300"
+                  className="block rounded-full transition-[width,background-color] duration-300"
                   style={{
                     width: i === imgIndex ? 16 : 6,
                     height: 6,

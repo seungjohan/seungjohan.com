@@ -237,7 +237,7 @@ export default function ProjectCase() {
                 <button
                   type="button"
                   onClick={() => setImgIndex(i => (i - 1 + images.length) % images.length)}
-                  className="on-media absolute left-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-11 h-11 rounded-full text-white transition-all duration-200"
+                  className="on-media absolute left-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-11 h-11 rounded-full text-white transition-colors duration-200"
                   aria-label="Previous image"
                 >
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-black/20 hover:bg-black/40">
@@ -247,7 +247,7 @@ export default function ProjectCase() {
                 <button
                   type="button"
                   onClick={() => setImgIndex(i => (i + 1) % images.length)}
-                  className="on-media absolute right-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-11 h-11 rounded-full text-white transition-all duration-200"
+                  className="on-media absolute right-1 top-1/2 -translate-y-1/2 z-10 flex items-center justify-center w-11 h-11 rounded-full text-white transition-colors duration-200"
                   aria-label="Next image"
                 >
                   <span className="flex items-center justify-center w-8 h-8 rounded-full bg-black/20 hover:bg-black/40">
@@ -265,7 +265,7 @@ export default function ProjectCase() {
                       className="on-media flex items-center justify-center w-6 h-11"
                     >
                       <span
-                        className="block rounded-full transition-all duration-300"
+                        className="block rounded-full transition-[width,background-color] duration-300"
                         style={{
                           width: i === imgIndex ? 18 : 6,
                           height: 6,

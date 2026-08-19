@@ -64,7 +64,7 @@ function PostCard({ post }: { post: (typeof POSTS)[0] }) {
   return (
     <motion.div
       className="group cursor-pointer rounded-xl border border-gray-100 overflow-hidden
-                 hover:border-plum hover:shadow-md transition-all duration-300"
+                 hover:border-plum hover:shadow-md transition-[border-color,box-shadow] duration-300"
       whileHover={{ y: -3 }}
       onClick={() => {
         window.scrollTo({ top: 0, behavior: 'instant' });
