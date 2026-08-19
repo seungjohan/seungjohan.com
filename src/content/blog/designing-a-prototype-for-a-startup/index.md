@@ -17,7 +17,7 @@ secondaryKeywords: [prototyping, startup ideas]
 
 ---
 
-![Photo by Alvaro Reyes on Unsplash](https://substackcdn.com/image/fetch/$s_!zP0k!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4f80e3d6-d8f0-4265-bdcb-75aca50398e5_4800x3200.heic)
+![Photo by Alvaro Reyes on Unsplash](/blog-images/designing-a-prototype-for-a-startup_1.jpg)
 
 *Photo by [Alvaro Reyes](https://unsplash.com/@alvarordesign) on [Unsplash](https://unsplash.com/)*
 
@@ -53,7 +53,7 @@ Simply having an idea doesn't immediately guarantee the realization of your visi
 
 Which is more persuasive to you — a recipe for a hotdog or a picture of one?
 
-![Left: Photo by jessicaloaizar on Unsplash · Right: Food.com](https://substackcdn.com/image/fetch/$s_!XntZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fff001ee3-26d1-4e24-bed0-bad77985dc17_1200x1200.heic)
+![Left: Photo by jessicaloaizar on Unsplash · Right: Food.com](/blog-images/designing-a-prototype-for-a-startup_2.jpg)
 
 *Photo by (Left) [jessicaloaizar](https://unsplash.com/@jessicaloaizar) on [Unsplash](https://unsplash.com/) and (Right) [Food.com](https://www.food.com/recipe/homemade-hot-dog-379646)*
 
@@ -71,7 +71,7 @@ The differences between thought and action can seem small but are actually much 
 
 There are numerous prototyping design tools, and new tools are being launched all the time. Some tools are easy to access and contain simple features, while some are more flexible but require more time to adapt to their systems. Selecting the most efficient tool for your project can be challenging.
 
-![Prototyping tools overview by Prototypr.io](https://substackcdn.com/image/fetch/$s_!SxO7!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb421eec2-0417-46ed-91f1-76c4b7de586c_1414x818.heic)
+![Prototyping tools overview by Prototypr.io](/blog-images/designing-a-prototype-for-a-startup_3.jpg)
 
 *Photo by [Prototypr.io](https://prototypr.io/)*
 
@@ -85,7 +85,7 @@ Here's a brief overview of the tools we use in my team:
 
 ### Paper Prototyping
 
-![Paper prototype made during a class](https://substackcdn.com/image/fetch/$s_!dbjX!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa2713a22-c2aa-4a3c-adbd-d1e4a066a354_1830x1264.png)
+![Paper prototype made during a class](/blog-images/designing-a-prototype-for-a-startup_4.jpg)
 
 *Paper prototype made during a class*
 
@@ -95,7 +95,7 @@ Ideal for those unfamiliar with design tools, but who want to visualize their id
 
 Useful for creating basic structures. It's beginner-friendly, and tutorials are readily available online, so you can self-study in a short period of time. It's excellent for simple functionalities, such as button clicks and transitions, although it may not be sufficient for more complex implementations and is not commonly used in professional environments. Despite these disadvantages, Adobe XD is still useful for the first steps of designing a prototype. Since it is simple and basic, I also used this tool for my first draft prototype.
 
-![Prototype of side project made by Adobe XD](https://substackcdn.com/image/fetch/$s_!dv2E!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe2fd1582-b2c0-41e8-adfd-b167ac3683ac_1772x1014.heic)
+![Prototype of side project made by Adobe XD](/blog-images/designing-a-prototype-for-a-startup_5.jpg)
 
 *Prototype of side project made by Adobe XD*
 
@@ -115,7 +115,7 @@ I wanted to **make the user experience more familiar** for our consumers. To ach
 
 This approach is common among designers and developers who benchmark existing services to create a user-friendly UI/UX. For beginners, I recommend starting by benchmarking designs.
 
-![Prototype for recommending real estate listings based on personal financial mydata](https://substackcdn.com/image/fetch/$s_!OlG0!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa384251c-5a58-4eee-8b26-e81986106a0a_1704x922.heic)
+![Prototype for recommending real estate listings based on personal financial mydata](/blog-images/designing-a-prototype-for-a-startup_6.jpg)
 
 *Prototype for recommending real estate listings based on personal financial 'mydata'.*
 
@@ -123,7 +123,7 @@ One of my prototypes involved recommending matched real estate based on finance 
 
 I once worked on a personal project involving a travel information-sharing platform. This experience demonstrated the many aspects to consider, such as what information should be included on each item card, how many cards should be presented, and how to set up the grid layout. It was a complex process with numerous decisions to make.
 
-![Brief prototype for recommending information, made by Adobe XD](https://substackcdn.com/image/fetch/$s_!HEU9!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F96d3d886-08ea-4f92-8061-3c8599c3b6aa_1400x1173.heic)
+![Brief prototype for recommending information, made by Adobe XD](/blog-images/designing-a-prototype-for-a-startup_7.jpg)
 
 *Brief prototype for recommending information, made by Adobe XD*
 
@@ -131,13 +131,13 @@ I once worked on a personal project involving a travel information-sharing platf
 
 If you're unsure where to start, consider **benchmarking** by replicating an existing website, as previously mentioned. Below, on the left, is the prototype I created, and on the right is a screenshot of an actual service that has been implemented.
 
-![Prototype (Left) benchmarked from Code Lion service (Right)](https://substackcdn.com/image/fetch/$s_!JY04!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff93487be-aa28-4c9d-a872-315e6eb8bd31_1770x1122.heic)
+![Prototype (Left) benchmarked from Code Lion service (Right)](/blog-images/designing-a-prototype-for-a-startup_8.jpg)
 
 *Photo of the service (Right) '[Code Lion](https://www.codelion.net/)', and Prototype (Left) benchmarked by the right one.*
 
 However, one limitation of Adobe tools is that, to create categories, one must make new slides for each webpage, requiring much manual effort, which can be time-consuming.
 
-![Two different frames for the same page, by Dropdown](https://substackcdn.com/image/fetch/$s_!Jort!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5c544522-b146-42b0-b433-2b84dbbf7e95_598x1266.heic)
+![Two different frames for the same page, by Dropdown](/blog-images/designing-a-prototype-for-a-startup_9.jpg)
 
 *Two different frames for the same page, by Dropdown*
 
@@ -149,7 +149,7 @@ I founded a startup, Webeing.
 
 Webeing was an e-commerce-based F&B service that sold leftover food items close to expiration dates, or food inventory at discounted prices, in order to solve Korean food waste and delivery problems while promoting environmental sustainability.
 
-![The logo of 'Webeing'](https://substackcdn.com/image/fetch/$s_!tzcW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3ceaf4fb-4a32-4b81-a473-07816622dab4_2000x2000.heic)
+![The logo of 'Webeing'](/blog-images/designing-a-prototype-for-a-startup_10.jpg)
 
 *The logo of 'Webeing'*
 
@@ -186,7 +186,7 @@ Instead of doing paperwork only, I concentrated on **conducting interviews** wit
 
 Initially, **a basic prototype was created to complement the business plan.** Since the service is app and web-based, we started with the prototype of the app, which required relatively fewer considerations as we were aiming for a simple design. This version included only the core screens without comprehensive slide development for all possible webpages.
 
-![Brief explanation of core features on iPhone screens](https://substackcdn.com/image/fetch/$s_!q03U!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4501ae4d-8db9-452e-9030-a7ab23cdc884_1690x1740.heic)
+![Brief explanation of core features on iPhone screens](/blog-images/designing-a-prototype-for-a-startup_11.jpg)
 
 *Brief explanation of core features on iPhone screens*
 
@@ -196,19 +196,19 @@ As we decided to prioritize the web platform, the app prototype was reworked to 
 
 For example, implementing features such as location tracking using the Korean map API 'Kakao API', and setting up a system for point deposits into user accounts, involved detailed planning and simultaneous execution of various elements.
 
-![Showing the map and restaurant list in a single page depending on the position](https://substackcdn.com/image/fetch/$s_!rgmA!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F32d4c2e4-d0e8-4bec-a0ab-e89611676dd5_2336x1062.png)
+![Showing the map and restaurant list in a single page depending on the position](/blog-images/designing-a-prototype-for-a-startup_12.jpg)
 
 *Showing the map and restaurant list in a single page depending on the position*
 
-![Comparing restaurant selection without a map (left) and with a map (right)](https://substackcdn.com/image/fetch/$s_!67WP!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F56233d60-727c-443e-a54b-2c3721aef8de_2638x1332.png)
+![Comparing restaurant selection without a map (left) and with a map (right)](/blog-images/designing-a-prototype-for-a-startup_13.jpg)
 
 *The above images compare a restaurant selection without a map (left) and with a map (right).*
 
-![Modal shown to the customer once payment is proceeding](https://substackcdn.com/image/fetch/$s_!cpqp!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F663b6ee0-651f-4fb2-8c7d-9b9134e01e06_1454x596.png)
+![Modal shown to the customer once payment is proceeding](/blog-images/designing-a-prototype-for-a-startup_14.jpg)
 
 *Modal (overlay) shown to the customer once payment is proceeding*
 
-![Essential basic pages — Left: login page, Right: profile page](https://substackcdn.com/image/fetch/$s_!YDdC!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F70a93bd1-72ae-4201-97a5-cca97b809be6_4028x1340.png)
+![Essential basic pages — Left: login page, Right: profile page](/blog-images/designing-a-prototype-for-a-startup_15.jpg)
 
 *Essential basic pages (Left: login page, Right: profile page)*
 
@@ -218,15 +218,15 @@ For example, implementing features such as location tracking using the Korean ma
 
 Ultimately, the goal was to design a UI that was intuitive and user-friendly. This process involved a lot of effort and extensive consideration of consumer comfort and familiarity.
 
-![Left: landing page, Right: home page benchmarked by Korean food delivery service](https://substackcdn.com/image/fetch/$s_!rjdq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb004acdf-ec4d-4637-8219-a178af42d19b_1395x1096.png)
+![Left: landing page, Right: home page benchmarked by Korean food delivery service](/blog-images/designing-a-prototype-for-a-startup_16.jpg)
 
 *Left: landing page, Right: home page benchmarked by Korean food delivery service*
 
-![Left: inventory detail page, Middle: favourite list in profile page, Right: order and payment page](https://substackcdn.com/image/fetch/$s_!6OUd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5ebd622b-98fa-4984-82a0-819005172de1_1661x486.png)
+![Left: inventory detail page, Middle: favourite list in profile page, Right: order and payment page](/blog-images/designing-a-prototype-for-a-startup_17.jpg)
 
 *Left: inventory detail page, Middle: favourite list in profile page, Right: order and payment page*
 
-![Profile page of restaurant owner and modal for registering a food item](https://substackcdn.com/image/fetch/$s_!a9-5!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fca1211c4-0b2b-41a8-ae7a-8a538f54136a_1067x587.png)
+![Profile page of restaurant owner and modal for registering a food item](/blog-images/designing-a-prototype-for-a-startup_18.jpg)
 
 *Profile page of restaurant owner and modal for registering a food item*
 
@@ -234,7 +234,7 @@ Ultimately, the goal was to design a UI that was intuitive and user-friendly. Th
 
 We **transitioned to using Protopie** for the final version of our prototype. As mentioned previously, this tool allows for variable assignment, reducing the need to create separate webpages individually, and bringing the prototype closer to the actual service. We could now also incorporate thematic colors, aiming for a more polished design. This iteration included features such as a sliding image format for the landing page, demonstrating dynamic content capabilities.
 
-![Landing page with a slogan and brief introduction before entering our service](https://substackcdn.com/image/fetch/$s_!6Yi5!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd732c730-bebe-499c-a673-3bce090444ce_1576x1096.png)
+![Landing page with a slogan and brief introduction before entering our service](/blog-images/designing-a-prototype-for-a-startup_19.jpg)
 
 *Landing page with a slogan and brief introduction before entering our service*
 
@@ -242,7 +242,7 @@ Still, there remains an ongoing debate about the necessity of a landing page. Th
 
 **Regardless, our vision was important to me, and I valued it a lot, and truly wanted to encourage and share this with our consumers.** So, we chose to include the landing page.
 
-![Left: home page, Right: inventory detail page](https://substackcdn.com/image/fetch/$s_!iczK!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F50a9e3e2-c549-4dca-aadf-8b1ba8c788e5_3199x1096.png)
+![Left: home page, Right: inventory detail page](/blog-images/designing-a-prototype-for-a-startup_20.jpg)
 
 *Left: home page, Right: inventory detail page*
 
@@ -250,7 +250,7 @@ From some user opinions received, we found that our UI was not optimal. The prim
 
 However, from an engineering perspective, categorizing by location seemed necessary. This was especially important when considering webpages where a single restaurant might have had more than 10 menu items, which could have dominated the main menu display if not organized by establishment. So, I categorized by restaurants. Besides, our service is based on users collecting the food from the restaurants, so we hypothesized that the users would think that the location was as important, or even more so, than that of the menu.
 
-![Left: payment page, Right: profile page with categories](https://substackcdn.com/image/fetch/$s_!WTCs!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4d765a46-a7a8-4854-88ce-eeb895ab28cd_3156x1096.png)
+![Left: payment page, Right: profile page with categories](/blog-images/designing-a-prototype-for-a-startup_21.jpg)
 
 *Left: payment page, Right: profile page with categories*
 
@@ -260,19 +260,19 @@ Feel free to explore the design we've shared on the cloud. You can easily view a
 
 ### \<4–1. Released Product — slightly modified\>
 
-![Landing page with our slogan and vision](https://substackcdn.com/image/fetch/$s_!igNv!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fa6ccaa16-fc9e-4671-bf29-96515381e767_3584x1852.png)
+![Landing page with our slogan and vision](/blog-images/designing-a-prototype-for-a-startup_22.jpg)
 
 *Landing page with our slogan and vision*
 
-![Left: main page, Right: inventory detail page](https://substackcdn.com/image/fetch/$s_!BkDY!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5bfdba24-9e7e-4240-8def-492326304cfa_3624x926.png)
+![Left: main page, Right: inventory detail page](/blog-images/designing-a-prototype-for-a-startup_23.jpg)
 
 *Left: main page, Right: inventory detail page*
 
-![Both located in the profile pages — Left: payment history and basic information, Right: information about other related environmental activities](https://substackcdn.com/image/fetch/$s_!66Nr!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Febe19427-5c3d-4ccd-aeaa-60bd9b4c66e7_4235x1096.png)
+![Both located in the profile pages — Left: payment history and basic information, Right: information about other related environmental activities](/blog-images/designing-a-prototype-for-a-startup_24.jpg)
 
 *Both are located in the profile pages (Left: payment history and basic information, Right: information about other related environmental activities)*
 
-![Left: cart page, Right: buying goods page](https://substackcdn.com/image/fetch/$s_!jI6f!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F593e24eb-40c2-4ac2-84a5-a8cd1377a4fb_4284x1096.png)
+![Left: cart page, Right: buying goods page](/blog-images/designing-a-prototype-for-a-startup_25.jpg)
 
 *Left: cart page, Right: buying goods page*
 
@@ -288,13 +288,13 @@ The purpose of showing the landing page before reaching the main page was to del
 
 So based on the previous iterations of our prototypes, we made a final hybrid product of 'Webeing', through collaboration with hybrid web-app developers.
 
-![Hybrid app — Web](https://substackcdn.com/image/fetch/$s_!6p6g!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F4b64ad48-2e39-4e52-8672-c1749fbaacae_1202x2014.png)
+![Hybrid app — Web](/blog-images/designing-a-prototype-for-a-startup_26.jpg)
 
 *Hybrid app — Web*
 
-![Hybrid app - Application screens](https://substackcdn.com/image/fetch/$s_!adyZ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F75af1953-5ea2-43de-9799-0fc2a9acce5e_5746x2202.png)
+![Hybrid app - Application screens](/blog-images/designing-a-prototype-for-a-startup_27.jpg)
 
-![Hybrid app - Application detail screens](https://substackcdn.com/image/fetch/$s_!7q__!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3091c19f-1fb9-4cf9-a470-48eb644c324f_3284x1984.png)
+![Hybrid app - Application detail screens](/blog-images/designing-a-prototype-for-a-startup_28.jpg)
 
 *Hybrid app — Application*
 
@@ -314,7 +314,7 @@ It is definitely not an easy thing, but it must be done. With the prototype, you
 
 Like Nike's slogan says: **Just Do It!**
 
-![Photo by Mateusz Zatorski on Unsplash](https://substackcdn.com/image/fetch/$s_!tbmf!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Feaed9617-0925-4096-be6c-bc8a577ba245_1400x933.webp)
+![Photo by Mateusz Zatorski on Unsplash](/blog-images/designing-a-prototype-for-a-startup_29.jpg)
 
 *Photo by [Mateusz Zatorski](https://unsplash.com/@knowbody) on [Unsplash](https://unsplash.com/)*
 

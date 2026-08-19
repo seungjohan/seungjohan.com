@@ -17,7 +17,7 @@ secondaryKeywords: [full-stack development, startup]
 
 ---
 
-![Having an engineering meeting in our office](https://substackcdn.com/image/fetch/$s_!-HLc!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9e8fc16b-a34f-4803-80c4-0abbe6a97e76_4032x3024.jpeg)
+![Having an engineering meeting in our office](/blog-images/developing-a-web-product-for-a-startup_1.jpg)
 
 *Having an engineering meeting in our office*
 
@@ -39,7 +39,7 @@ As I embarked on this path, I found myself overwhelmed by the numerous unknowns 
 
 Fortunately, I had the help of my friends from 'LikeLion,' to develop this service together. Although our service had already passed the planning stage, we decided to **revisit and strengthen our overall plan to enhance competitiveness and transition our ideas into development.**
 
-![Having an online meeting and coding](https://substackcdn.com/image/fetch/$s_!Ur-U!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3d205970-8ce2-4598-a9d4-f22be839d358_3908x1096.png)
+![Having an online meeting and coding](/blog-images/developing-a-web-product-for-a-startup_2.jpg)
 
 *Having an online meeting and coding*
 
@@ -53,7 +53,7 @@ I am deeply grateful to my four team members. Their commitment and responsibilit
 
 In collaborative environments, I prefer candid and critical discussions over unanimous decisions. Despite being close friends, my Webeing team and I approached our meetings with the former mindset. This developed a comfortable environment that promoted honesty and quality feedback, without an atmosphere of defensiveness or judgement.
 
-![Making a flowchart of our prototype](https://substackcdn.com/image/fetch/$s_!SkDa!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3d76f4d4-7f65-48fa-9005-ce0a25b8398f_1440x1080.jpeg)
+![Making a flowchart of our prototype](/blog-images/developing-a-web-product-for-a-startup_3.jpg)
 
 *Making a flowchart of our prototype*
 
@@ -75,7 +75,7 @@ With the groundwork laid, we began the development phase in earnest. **Collabora
 
 I had previously learned Git but had found it difficult to fully grasp. Thankfully, one of our team members had developed excellent software development skills during an internship he had completed and furthered our understanding of it. By applying the rules he had learned from his internship company, we managed to proceed with development in a much more structured manner.
 
-![Engineering guide for Github cooperation](https://substackcdn.com/image/fetch/$s_!Op_e!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F961b43a4-9ba1-40be-850f-64fc939ab4a7_1810x896.png)
+![Engineering guide for Github cooperation](/blog-images/developing-a-web-product-for-a-startup_4.jpg)
 
 *Engineering guide for Github cooperation*
 
@@ -89,7 +89,7 @@ Originally, our goal was to utilize Vue.js and Django Rest Framework (DRF), with
 
 Creating the landing page alone took several weeks. Progress was slow initially, but after completing the first page, my understanding improved, allowing me to develop other pages more quickly.
 
-![Organizing and positioning features by frame](https://substackcdn.com/image/fetch/$s_!mKdi!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fc5ef8c91-2284-45ff-bc33-aabcc3796f65_1921x721.png)
+![Organizing and positioning features by frame](/blog-images/developing-a-web-product-for-a-startup_5.jpg)
 
 *Organizing and positioning features by frame*
 
@@ -99,23 +99,23 @@ In real-world practice, back-end tasks are often completed and deployed before f
 
 > Inventory Main Page → Inventory Detail Page → Shopping Cart Page → Checkout Page → Order Confirmation Page
 
-![Brief item card design made by Bootstrap — Left: inventory page, Right: order confirmation page](https://substackcdn.com/image/fetch/$s_!ajzb!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff84d4e62-42f9-41ce-9ee2-673fb263e055_2244x896.png)
+![Brief item card design made by Bootstrap — Left: inventory page, Right: order confirmation page](/blog-images/developing-a-web-product-for-a-startup_6.jpg)
 
 *Brief item card design made by Bootstrap (Left: inventory page, Right: order confirmation page)*
 
 This flow added unnecessary steps, so we streamlined the process to allow users to skip the inventory detail page when purchasing. Despite this amendment, we faced several other obstacles, such as unattractive item card designs on the main page.
 
-![Linking Payment Gateway (PG) to our service](https://substackcdn.com/image/fetch/$s_!75Xl!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F0bebcd25-f63f-4141-9dd2-f829c73ebb7c_2652x1590.png)
+![Linking Payment Gateway (PG) to our service](/blog-images/developing-a-web-product-for-a-startup_7.jpg)
 
 *Linking Payment Gateway (PG) to our service*
 
 During the integration of the payment module using Port One, formerly known as iamport ([portone.io](https://portone.io/korea/ko)), we encountered several functional issues, such as payments being recorded even after cancellations, and aesthetic shortcomings.
 
-![The beta version of the profile page — Left: for normal users, Right: for restaurant owners](https://substackcdn.com/image/fetch/$s_!VpSM!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fdee6d983-d5e4-498a-8794-8776b0d30e3f_2704x896.png)
+![The beta version of the profile page — Left: for normal users, Right: for restaurant owners](/blog-images/developing-a-web-product-for-a-startup_8.jpg)
 
 *The beta version of the profile page (Left: for normal users, Right: for restaurant owners)*
 
-![Left: main page, Right: cart page](https://substackcdn.com/image/fetch/$s_!dRFW!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F209c742c-1992-4358-aef6-14949b9e45f3_3321x896.png)
+![Left: main page, Right: cart page](/blog-images/developing-a-web-product-for-a-startup_9.jpg)
 
 *Left: main page, Right: cart page*
 
@@ -129,7 +129,7 @@ After completing development, we used **AWS to create an EC2 instance for deploy
 
 We encountered issues when uploading store information, and inventory images stored in the database. The `static_root` and `media_root` settings were not configured correctly, causing continuous problems with image uploads. Additionally, routing the domain purchased from [Gabia](https://www.gabia.com/), our payment gateway (PG), to the Elastic Beanstalk URL took longer than expected due to our lack of experience.
 
-![Error page by linking service to the root domain](https://substackcdn.com/image/fetch/$s_!qSEw!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F3e6c40d7-bed2-4f7d-9508-3169f42c7f8d_4035x1248.png)
+![Error page by linking service to the root domain](/blog-images/developing-a-web-product-for-a-startup_10.jpg)
 
 *Error page by linking service to the root domain*
 
@@ -142,13 +142,13 @@ Many blogs suggest using several commands for deployment, and often include the 
 
 After approximately more than six months of hard work, we successfully launched the service and submitted it to the 'LikeLion Hackathon.' Out of around 70 participating teams, we proudly won a gold award by securing second place.
 
-![Online hackathon award received during Covid-19](https://substackcdn.com/image/fetch/$s_!zpZd!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F907c2359-ca14-4bb3-819b-ec2690f30d7b_1280x728.png)
+![Online hackathon award received during Covid-19](/blog-images/developing-a-web-product-for-a-startup_11.jpg)
 
 *Online hackathon award received during Covid-19*
 
 **My goal was not merely to submit this project for the hackathon, but to have it enter the market and generate consumer traffic.** Following the deployment to the market, we actively marketed the service to acquaintances and Webeing partners, resulting in some transactions, albeit limited to our close contacts.
 
-![Payment history from the service 'Webeing'](https://substackcdn.com/image/fetch/$s_!_PuO!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fb6c0db81-4ecc-48e0-8ae6-759df2dbe634_1746x244.png)
+![Payment history from the service 'Webeing'](/blog-images/developing-a-web-product-for-a-startup_12.jpg)
 
 *Payment history from the service 'Webeing'*
 
@@ -162,7 +162,7 @@ Due to issues with the PG, some refunds had to be processed, and these payments 
 
 Refocusing my efforts, I sought feedback to improve future projects and avoid repeating the same mistakes. I collected input on what was lacking in Webeing, and what users found most inconvenient.
 
-![Receiving feedback from people such as previous users, startup experts, CEOs, designers, and others](https://substackcdn.com/image/fetch/$s_!rEgt!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5ed08e25-a678-41da-8831-8cb79e126f6e_4632x4713.png)
+![Receiving feedback from people such as previous users, startup experts, CEOs, designers, and others](/blog-images/developing-a-web-product-for-a-startup_13.jpg)
 
 *Receiving feedback from people such as; previous users, startup experts, CEOs, designers, and others*
 
@@ -192,7 +192,7 @@ Currently, Webeing is nearing its end. While it's bittersweet, ingraining this p
 
 Product development is a crucial process. However, rather than rushing results, it's important to solidify development at the necessary stages. In essence, **planning and design must be solidified before development.**
 
-![Photo by Kaleidico on Unsplash](https://substackcdn.com/image/fetch/$s_!mKbC!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Ff6ec56a0-baaf-4420-8017-414895229e0c_1400x933.webp)
+![Photo by Kaleidico on Unsplash](/blog-images/developing-a-web-product-for-a-startup_14.jpg)
 
 *Photo by Kaleidico on Unsplash*
 

@@ -168,17 +168,44 @@ export function slugify(value: string) {
     .replace(/^-+|-+$/g, '');
 }
 
+/**
+ * Drop the editor-facing header block (H1 + subtitle + byline) above the first
+ * `---`. The page renders its own title, subtitle and meta bar from
+ * frontmatter, so repeating them in the body would double them up.
+ *
+ * The check is structural, not positional. Keying purely on "the first ---
+ * wins" meant a post that opened straight into prose and used `---` as a
+ * section divider silently lost every paragraph above it, with no error. That
+ * is precisely the failure mode posts.ts refuses to permit in frontmatter, and
+ * it should not be permitted one layer down either — so the region is only
+ * discarded when it actually looks like a header, i.e. it opens with an H1.
+ */
 function stripMarkdownHeader(markdown: string) {
   const lines = markdown.split('\n');
   const dividerIndex = lines.findIndex(line => line.trim() === '---');
-  return dividerIndex >= 0 ? lines.slice(dividerIndex + 1).join('\n').trim() : markdown.trim();
+  if (dividerIndex < 0) return markdown.trim();
+
+  const header = lines.slice(0, dividerIndex).join('\n').trim();
+  if (!header.startsWith('# ')) return markdown.trim();
+
+  return lines.slice(dividerIndex + 1).join('\n').trim();
 }
 
+/**
+ * Fallback for a post with no `---` divider at all: drop a title/subtitle pair
+ * that merely repeats the frontmatter.
+ *
+ * The heading markers have to come off before comparing. Without that this
+ * compared `"# Some Title"` against `"Some Title"`, never matched, and the
+ * whole function was unreachable — the same unreachable-prose bug CLAUDE.md
+ * records against BlogPost.tsx, in a quieter form.
+ */
 function stripDuplicatePageHeader(markdown: string, post: Post) {
   const lines = markdown.split('\n');
+  const unmark = (line: string | undefined) => line?.trim().replace(/^#+\s*/, '') ?? '';
   const title = post.title.trim().replace(/\.$/, '');
-  const first = lines[0]?.trim().replace(/\.$/, '');
-  const second = lines[1]?.trim();
+  const first = unmark(lines[0]).replace(/\.$/, '');
+  const second = unmark(lines[1]);
 
   if (first === title && second === post.subtitle.trim()) {
     return lines.slice(2).join('\n').trim();
@@ -208,7 +235,17 @@ function renderInlineMarkdown(value: string) {
     .replace(/__([^_]+)__/g, '<strong>$1</strong>')
     .replace(/(?<![\w*])_([^_\n]+?)_(?![\w*])/g, '<em>$1</em>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noreferrer">$1</a>');
+    // Internal links must not open a new tab. The preview-card path already
+    // draws this distinction; the inline path never did, so a link to another
+    // post on this site opened a tab AND left the SPA. An absolute self-link is
+    // normalised to a root-relative path so it stays same-origin.
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_match, label: string, href: string) => {
+      const selfLink = href.startsWith(SITE_URL);
+      if (!selfLink && !href.startsWith('/')) {
+        return `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`;
+      }
+      return `<a href="${selfLink ? href.slice(SITE_URL.length) || '/' : href}">${label}</a>`;
+    });
 }
 
 type BlogImageSize = 'small' | 'medium' | 'wide';
@@ -228,26 +265,30 @@ function isRemoteUrl(value: string) {
   return /^https?:\/\//i.test(value);
 }
 
-function parseImageBlock(block: string, post: Post, imageIndex: number) {
+/**
+ * The one image form: `![alt | size=small|medium|wide](/path.jpg)`, matching
+ * what CLAUDE.md documents.
+ *
+ * Two undocumented Brunch-import forms used to sit alongside it and are gone.
+ * One matched `📷 [Image: ...]`; the other was
+ * `/^.*Image(?::\s*([^†]+))?.*brunch\.co\.kr.*$/`, which turned *any* paragraph
+ * mentioning both "Image" and "brunch.co.kr" into an `<img>` — a live hazard
+ * guarding content that no longer exists. The two posts still using the emoji
+ * form were converted to explicit paths first.
+ */
+function parseImageBlock(block: string, post: Post) {
   const imageMatch = block.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
-  const textImageMatch = block.match(/^📷\s+\[Image:\s*([^\]]+)\]$/);
-  const brunchImageMatch = block.match(/^.*Image(?::\s*([^†]+))?.*brunch\.co\.kr.*$/);
+  if (!imageMatch) return null;
 
-  if (!imageMatch && !textImageMatch && !brunchImageMatch) return null;
-
-  const fileName = `${slugify(post.title)}_${imageIndex}.jpg`;
-  const { alt, size } = parseImageLabel(
-    imageMatch?.[1] || textImageMatch?.[1] || brunchImageMatch?.[1] || '',
-    post.title
-  );
-  const rawSrc = imageMatch?.[2]?.trim();
-  const src = rawSrc
-    ? isRemoteUrl(rawSrc)
-      ? rawSrc
-      : rawSrc.startsWith('/')
-        ? rawSrc
-        : `/blog-images/${fileName}`
-    : `/blog-images/${fileName}`;
+  const { alt, size } = parseImageLabel(imageMatch[1], post.title);
+  const rawSrc = imageMatch[2].trim();
+  const src = isRemoteUrl(rawSrc) || rawSrc.startsWith('/') ? rawSrc : `/blog-images/${rawSrc}`;
+  // Name the missing-image placeholder after the path that is actually
+  // missing. It used to synthesise `slugify(post.title)_N.jpg`, which coupled
+  // image resolution to the post *title* — editing a title silently turned
+  // every image in the post into a placeholder — and the positional counter
+  // meant inserting one image renumbered all the others after it.
+  const fileName = src.split('/').pop() || src;
 
   return { src, alt, fileName, size };
 }
@@ -275,7 +316,7 @@ function parseQuoteStyleBlock(block: string): QuoteStyle | null {
   return match ? match[1].toLowerCase() as QuoteStyle : null;
 }
 
-function normalizeBrunchHeading(value: string) {
+function normalizeHeading(value: string) {
   const heading = value.trim().replace(/\\([<>])/g, '$1');
   return heading === '<index>' ? 'index' : heading.replace(/^<(.+)>$/, '$1');
 }
@@ -388,7 +429,6 @@ export function MarkdownContent({
   const blocks = (content.includes('\n\n') ? content.split(/\n{2,}/) : content.split('\n'))
     .map(block => block.trim())
     .filter(Boolean);
-  let imageIndex = 0;
   const rendered: React.ReactNode[] = [];
   let isIndexSection = false;
   let pendingQuoteStyle: QuoteStyle = 'normal';
@@ -431,7 +471,12 @@ export function MarkdownContent({
     } else {
       const quoteStyle = parseQuoteStyleBlock(block);
       if (quoteStyle) {
-        pendingQuoteStyle = quoteStyle;
+        // The marker styles the block immediately after it, and nothing else.
+        // It used to be stored until *some* later blockquote consumed it, so a
+        // marker with no quote after it stayed armed and silently restyled an
+        // unrelated quote further down the post.
+        const next = blocks[i + 1];
+        pendingQuoteStyle = next?.startsWith('>') ? quoteStyle : 'normal';
         continue;
       }
     }
@@ -439,9 +484,8 @@ export function MarkdownContent({
     const images: Array<{ src: string; alt: string; fileName: string; size: BlogImageSize }> = [];
     let cursor = i;
     while (cursor < blocks.length) {
-      const nextImage = parseImageBlock(blocks[cursor], post, imageIndex + 1);
+      const nextImage = parseImageBlock(blocks[cursor], post);
       if (!nextImage) break;
-      imageIndex += 1;
       images.push(nextImage);
       cursor += 1;
     }
@@ -462,10 +506,14 @@ export function MarkdownContent({
     }
 
     if (block.startsWith('## ')) {
-      const title = block.replace(/^##\s+/, '');
+      // Normalised the same way as h3/h4. This branch used to strip escaped
+      // angle brackets for the id but leave them in the visible text, and it
+      // stripped them differently from normalizeHeading — so an h2 and the
+      // index entry pointing at it could slugify apart into a dead anchor.
+      const title = normalizeHeading(block.replace(/^##\s+/, ''));
       isIndexSection = false;
       rendered.push(
-        <AnchorHeading key={i} level={2} id={slugify(title.replace(/\\</g, '').replace(/\\>/g, ''))}>
+        <AnchorHeading key={i} level={2} id={slugify(title)}>
           <span dangerouslySetInnerHTML={{ __html: renderInlineMarkdown(title) }} />
         </AnchorHeading>
       );
@@ -473,7 +521,7 @@ export function MarkdownContent({
     }
 
     if (block.startsWith('### ')) {
-      const title = normalizeBrunchHeading(block.replace(/^###\s+/, ''));
+      const title = normalizeHeading(block.replace(/^###\s+/, ''));
       isIndexSection = title.trim().toLowerCase() === 'index';
       rendered.push(
         <AnchorHeading key={i} level={3} id={slugify(title)}>
@@ -484,7 +532,7 @@ export function MarkdownContent({
     }
 
     if (block.startsWith('#### ')) {
-      const title = normalizeBrunchHeading(block.replace(/^####\s+/, ''));
+      const title = normalizeHeading(block.replace(/^####\s+/, ''));
       isIndexSection = false;
       rendered.push(
         <AnchorHeading key={i} level={4} id={slugify(title)}>
@@ -493,8 +541,6 @@ export function MarkdownContent({
       );
       continue;
     }
-
-    if (/^cite/.test(block) || /^keyword$/i.test(block)) continue;
 
     if (block.startsWith('>')) {
       const quoteStyle = pendingQuoteStyle;

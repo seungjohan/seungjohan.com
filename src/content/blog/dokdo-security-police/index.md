@@ -17,7 +17,7 @@ secondaryKeywords: [Dokdo, Korea]
 
 ---
 
-📷 [Image: Dokdo, by National Geographic | size=wide]
+![Dokdo, by National Geographic | size=wide](/blog-images/im-a-proud-dokdo-security-police-of-korea_1.jpg)
 
 *Dokdo, by National Geographic*
 
@@ -54,6 +54,6 @@ I became proud of myself and got to learn more about myself after that period of
 
 Today, I would like to share my story of Dokdo - **21 months that changed my life.**
 
-📷 [Image: The time when I served my military service in Dokdo | size=wide]
+![The time when I served my military service in Dokdo | size=wide](/blog-images/im-a-proud-dokdo-security-police-of-korea_2.jpg)
 
 *The time when I served my military service in Dokdo.*
