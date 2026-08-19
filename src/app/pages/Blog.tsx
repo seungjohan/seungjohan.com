@@ -41,7 +41,7 @@ export default function Blog() {
 
   return (
     <section className="max-w-3xl mx-auto px-6 py-16 md:py-24">
-      <h1 className="font-serif mb-2" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 400, letterSpacing: '-0.02em' }}>
+      <h1 className="font-serif text-ink mb-2" style={{ fontSize: 'clamp(1.8rem, 4vw, 2.6rem)', fontWeight: 400, lineHeight: 1.15, letterSpacing: '-0.02em' }}>
         Blog
       </h1>
       <div className="text-gray-500 mb-10 space-y-4" style={{ fontSize: '0.95rem' }}>

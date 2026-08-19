@@ -272,7 +272,7 @@ export default function Projects() {
 
         {/* Headline */}
         <h1
-          className="font-serif text-gray-900 mb-5"
+          className="font-serif text-ink mb-5"
           style={{
             fontSize: 'clamp(2.2rem, 5.5vw, 3.8rem)',
             fontWeight: 400,
