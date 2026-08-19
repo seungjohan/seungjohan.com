@@ -1,6 +1,5 @@
 import { useSearchParams, useNavigate } from 'react-router';
 import { POSTS, type Post } from '../content/posts';
-import { motion } from 'motion/react';
 import { buildMeta } from '../components/SEO';
 
 export const meta = () =>
@@ -83,14 +82,13 @@ export default function Blog() {
 
       {/* Post list */}
       <div className="divide-y divide-gray-100">
-        {filtered.map((post: Post, i: number) => {
+        {filtered.map((post: Post) => {
+          // No `initial={{ opacity: 0 }}` reveal here. This route is
+          // prerendered, so the initial state shipped as inline
+          // style="opacity:0" in blog/index.html and the post list was blank
+          // with JS off or slow. Same reason Home.tsx carries no motion at all.
           return (
-            <motion.article
-              key={post.slug}
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-            >
+            <article key={post.slug}>
               <div
                 className="group block py-8 cursor-pointer"
                 onClick={() => {
@@ -127,7 +125,7 @@ export default function Blog() {
                   </div>
                 </div>
               </div>
-            </motion.article>
+            </article>
           );
         })}
       </div>

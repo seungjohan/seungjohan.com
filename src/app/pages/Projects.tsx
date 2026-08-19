@@ -1,5 +1,16 @@
+/**
+ * No `initial={{ opacity: 0 }}` reveals on this page, for the same reason
+ * Home.tsx carries no motion at all: this route is prerendered, so every
+ * initial state shipped into projects/index.html as inline style="opacity:0".
+ * That was 33 elements — the eyebrow, the <h1>, the stat line and every
+ * project title — so with JS off or slow the page a recruiter opens was blank,
+ * and the layout growth after first paint moved anchors under the reader.
+ *
+ * The carousel below still animates; it is client-only and honours
+ * prefers-reduced-motion. Reveals tied to first paint are the problem, not
+ * motion in general.
+ */
 import { Link, useSearchParams } from 'react-router';
-import { motion } from 'motion/react';
 import { ArrowRight, Mail, Linkedin } from 'lucide-react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
@@ -90,12 +101,8 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
   };
 
   return (
-    <motion.div
+    <div
       id={`project-${project.slug}`}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
       className="border border-gray-200 rounded-2xl overflow-hidden hover:border-plum transition-colors"
       style={{ scrollMarginTop: '90px' }}
     >
@@ -220,7 +227,7 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
             whole body here duplicated every detail page's copy verbatim. */}
         <ProjectNarrative project={project} variant="card" />
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -256,18 +263,15 @@ export default function Projects() {
       <div className="pt-16 md:pt-24 pb-14 md:pb-18 border-b border-gray-100">
 
         {/* Label */}
-        <motion.p
+        <p
           className="text-gray-400 mb-6"
           style={{ fontSize: '0.68rem', letterSpacing: '0.14em', textTransform: 'uppercase' }}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5 }}
         >
           Product Manager Portfolio
-        </motion.p>
+        </p>
 
         {/* Headline */}
-        <motion.h1
+        <h1
           className="font-serif text-gray-900 mb-5"
           style={{
             fontSize: 'clamp(2.2rem, 5.5vw, 3.8rem)',
@@ -275,30 +279,21 @@ export default function Projects() {
             lineHeight: 1.08,
             letterSpacing: '-0.03em',
           }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
         >
           I build products from 0 to 1.
-        </motion.h1>
+        </h1>
 
         {/* Tags inline */}
-        <motion.p
+        <p
           className="text-gray-400 mb-12"
           style={{ fontSize: '0.9rem' }}
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
         >
           10M+ users platforms&nbsp;&nbsp;·&nbsp;&nbsp;Payments&nbsp;&nbsp;·&nbsp;&nbsp;Mobile&nbsp;&nbsp;·&nbsp;&nbsp;Stakeholder Management&nbsp;&nbsp;·&nbsp;&nbsp;B2B + B2C
-        </motion.p>
+        </p>
 
         {/* Hero stats */}
-        <motion.div
+        <div
           className="grid grid-cols-3 gap-0"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
         >
           {HERO_STATS.map((s, i) => (
             <div
@@ -324,18 +319,14 @@ export default function Projects() {
               </p>
             </div>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════
           projects & case studies intro
       ══════════════════════════════════════════════════════════════════ */}
       <div className="pt-14 pb-8">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6 }}
+        <div
         >
           <h2
             className="font-serif text-gray-900 mb-3"
@@ -346,19 +337,15 @@ export default function Projects() {
           <p className="text-gray-500 max-w-lg leading-relaxed" style={{ fontSize: '0.95rem' }}>
             Products and ventures I've owned end-to-end, from validation through delivery.
           </p>
-        </motion.div>
+        </div>
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════
           PROJECT SUMMARY LINKS
       ══════════════════════════════════════════════════════════════════ */}
       <div className="pb-10">
-        <motion.div
+        <div
           className="flex flex-col gap-4"
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-30px' }}
-          transition={{ duration: 0.5, delay: 0.04 }}
         >
           {allProjects.map(project => (
             <a
@@ -374,19 +361,15 @@ export default function Projects() {
               </span>
             </a>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════
           KEYWORD TAGS
       ══════════════════════════════════════════════════════════════════ */}
       <div className="pb-12">
-        <motion.div
+        <div
           className="flex flex-wrap gap-2"
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-30px' }}
-          transition={{ duration: 0.5, delay: 0.08 }}
         >
           {projectKeywords.map(kw => (
             <button
@@ -402,7 +385,7 @@ export default function Projects() {
               {kw}
             </button>
           ))}
-        </motion.div>
+        </div>
       </div>
 
       {/* ══════════════════════════════════════════════════════════════════
@@ -438,11 +421,7 @@ export default function Projects() {
           SKILLS & TOOLS
       ══════════════════════════════════════════════════════════════════ */}
       <div className="border-t border-gray-100 pt-16 pb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6 }}
+        <div
           className="mb-12"
         >
           <h2
@@ -454,16 +433,12 @@ export default function Projects() {
           <p className="text-gray-500 max-w-md leading-relaxed" style={{ fontSize: '0.95rem' }}>
             The mix I use to take products from discovery, through delivery, to measurable impact.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-10">
           {SKILLS.map((cat, i) => (
-            <motion.div
+            <div
               key={cat.category}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
             >
               <p className="text-xs text-gray-500 uppercase tracking-wider mb-4">{cat.category}</p>
               <ul className="space-y-2">
@@ -471,7 +446,7 @@ export default function Projects() {
                   <li key={skill} className="text-sm text-gray-700">{skill}</li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
@@ -482,12 +457,8 @@ export default function Projects() {
       <div className="border-t border-gray-100 pt-16 pb-24">
 
         {/* Bottom stats */}
-        <motion.div
+        <div
           className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-0 mb-20"
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6 }}
         >
           {BOTTOM_STATS.map((s, i) => (
             <div
@@ -513,14 +484,10 @@ export default function Projects() {
               </p>
             </div>
           ))}
-        </motion.div>
+        </div>
 
         {/* CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-40px' }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+        <div
         >
           <h2
             className="font-serif text-gray-900 mb-8"
@@ -552,7 +519,7 @@ export default function Projects() {
               LinkedIn
             </a>
           </div>
-        </motion.div>
+        </div>
       </div>
 
     </section>
