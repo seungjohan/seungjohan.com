@@ -150,44 +150,52 @@ export default function Layout() {
 
             <span className="w-px h-4 bg-rule" />
 
-            <button
-              onClick={() => setSearchOpen(true)}
-              className="text-ink-2 hover:text-plum transition-colors p-1"
-              aria-label="Search"
-              title="Search (⌘K)"
-            >
-              <Search size={17} />
-            </button>
+            {/* The icon buttons sit in their own group at gap-0 so each can be a
+                full 44px target without the nav's gap-6 pushing them apart. The
+                glyph stays 17px; only the hit area grows. */}
+            <div className="flex items-center -mr-3">
+              <button
+                onClick={() => setSearchOpen(true)}
+                className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
+                aria-label="Search"
+                title="Search (⌘K)"
+              >
+                <Search size={17} />
+              </button>
 
-            <button
-              onClick={copyLink}
-              className="text-ink-2 hover:text-plum transition-colors p-1"
-              aria-label="Copy link"
-              title="Copy link"
-            >
-              <Link2 size={17} />
-            </button>
+              <button
+                onClick={copyLink}
+                className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
+                aria-label="Copy link"
+                title="Copy link"
+              >
+                <Link2 size={17} />
+              </button>
+            </div>
           </nav>
 
           {/* Mobile: search + hamburger */}
-          <div className="flex md:hidden items-center gap-3">
+          {/* gap-0 on purpose: at 44px each the buttons already carry their own
+              visual separation, and any gap here would push three targets past
+              the edge on a 375px screen. */}
+          <div className="flex md:hidden items-center -mr-3">
             <button
               onClick={() => setSearchOpen(true)}
-              className="text-ink-2 hover:text-plum transition-colors p-1"
+              className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
               aria-label="Search"
             >
               <Search size={18} />
             </button>
             <button
               onClick={copyLink}
-              className="text-ink-2 hover:text-plum transition-colors p-1"
+              className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
               aria-label="Copy link"
             >
               <Link2 size={18} />
             </button>
             <button
               onClick={() => setMobileOpen(v => !v)}
-              className="text-ink-2 hover:text-plum transition-colors p-1"
+              className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
               aria-label="Menu"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
