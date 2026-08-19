@@ -1,4 +1,3 @@
-import { motion } from 'motion/react';
 import type { Project } from '../content/projects';
 
 /**
@@ -101,15 +100,10 @@ export default function ProjectNarrative({
 
   if (sections.length === 0) return null;
 
-  return (
-    <motion.div
-      className="divide-y divide-gray-100"
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {sections}
-    </motion.div>
-  );
+  // No reveal wrapper here. This component renders the case-study body on
+  // both /projects and every /projects/<slug>, all of which are prerendered,
+  // so an `initial={{ opacity: 0 }}` shipped as inline style="opacity:0" and
+  // hid the copy with JS off. Same reason Home.tsx and Projects.tsx carry no
+  // motion.
+  return <div className="divide-y divide-gray-100">{sections}</div>;
 }

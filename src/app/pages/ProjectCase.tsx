@@ -1,7 +1,6 @@
 import { useParams, Link } from 'react-router';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, X } from 'lucide-react';
-import { motion } from 'motion/react';
 import { PROJECTS, galleryFor, imageAlt, siblingsOf } from '../content/projects';
 import { buildMeta } from '../components/SEO';
 import ProjectNarrative from '../components/ProjectNarrative';
@@ -115,11 +114,9 @@ export default function ProjectCase() {
       {/* ── Header ── identity and meta lead, so the click through from the
            listing pays off before any imagery loads. ── */}
       <div className="max-w-4xl mx-auto px-6 mt-8 mb-2">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        >
+        {/* No reveal: this route is prerendered, so the initial state shipped
+            as inline style="opacity:0" and hid the header with JS off. */}
+        <div>
           {/* Tags */}
           <div className="flex gap-3 mb-4">
             {project.tags.map(t => (
@@ -186,18 +183,13 @@ export default function ProjectCase() {
               </div>
             )}
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* ── Cover / gallery ── omitted entirely when there is no imagery, so a
            project without assets starts at its narrative instead of an empty box. ── */}
       {images.length > 0 && (
-        <motion.div
-          className="max-w-4xl mx-auto px-6 mt-10"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-        >
+        <div className="max-w-4xl mx-auto px-6 mt-10">
           <div
             /* One fixed frame for every project so the page never resizes as the
                carousel advances. 3/2 rather than the old 16/7: at 848px wide that
@@ -286,7 +278,7 @@ export default function ProjectCase() {
               </>
             )}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* ── Case study body ── data-driven, shared with the listing page ── */}
