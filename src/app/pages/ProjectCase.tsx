@@ -91,7 +91,7 @@ export default function ProjectCase() {
     return (
       <div className="max-w-2xl mx-auto px-6 py-24 text-center">
         <p className="text-gray-500 mb-4">Project not found.</p>
-        <Link to="/projects" className="text-blue hover:text-plum transition-colors underline underline-offset-4 text-sm">
+        <Link to="/projects" className="text-blue hover:text-blue-deep transition-colors underline underline-offset-4 text-sm">
           ← Back to Projects
         </Link>
       </div>
@@ -104,8 +104,8 @@ export default function ProjectCase() {
       <div className="max-w-4xl mx-auto px-6 pt-10">
         <Link
           to="/projects"
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500
-                     hover:text-plum transition-colors"
+          className="inline-flex items-center min-h-11 sm:min-h-0 gap-1.5 text-sm text-gray-500
+                     hover:text-blue-deep transition-colors"
         >
           <ArrowLeft size={14} /> Back to Projects
         </Link>
@@ -118,7 +118,11 @@ export default function ProjectCase() {
             as inline style="opacity:0" and hid the header with JS off. */}
         <div>
           {/* Tags */}
-          <div className="flex gap-3 mb-4">
+          {/* flex-wrap, not flex: three projects carry enough tags that the row
+              measured 392-433px against a 375px viewport and scrolled the whole
+              page sideways, cutting the last tag mid-word. Tags are independent
+              labels, so wrapping is also what they should have done. */}
+          <div className="flex flex-wrap gap-x-3 gap-y-1.5 mb-4">
             {project.tags.map(t => (
               <span key={t} className="text-xs text-gray-500 uppercase tracking-wider">{t}</span>
             ))}
@@ -175,7 +179,7 @@ export default function ProjectCase() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-blue underline underline-offset-4 hover:text-plum transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm text-blue underline underline-offset-4 hover:text-blue-deep transition-colors"
                 >
                   {project.url}
                   <ExternalLink size={13} />
@@ -292,9 +296,9 @@ export default function ProjectCase() {
         <nav className="max-w-4xl mx-auto px-6 pb-20" aria-label="More projects">
           <div className="border-t border-gray-100 pt-8 flex justify-between gap-6">
             {prev ? (
-              <Link to={`/projects/${prev.slug}`} className="group max-w-[45%]">
+              <Link to={`/projects/${prev.slug}`} className="group max-w-[45%] inline-flex flex-col justify-center min-h-11">
                 <span className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Previous</span>
-                <span className="block text-ink group-hover:text-plum group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
+                <span className="block text-ink group-hover:text-blue-deep group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
                   {prev.title}
                 </span>
               </Link>
@@ -302,9 +306,9 @@ export default function ProjectCase() {
               <span />
             )}
             {next && (
-              <Link to={`/projects/${next.slug}`} className="group max-w-[45%] text-right">
+              <Link to={`/projects/${next.slug}`} className="group max-w-[45%] text-right inline-flex flex-col justify-center min-h-11">
                 <span className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Next</span>
-                <span className="block text-ink group-hover:text-plum group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
+                <span className="block text-ink group-hover:text-blue-deep group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
                   {next.title}
                 </span>
               </Link>
