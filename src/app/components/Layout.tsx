@@ -125,7 +125,7 @@ export default function Layout() {
           <Link
             to="/"
             onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
-            className="font-serif text-ink hover:opacity-60 transition-opacity flex-shrink-0"
+            className="font-serif text-ink hover:opacity-60 transition-opacity flex-shrink-0 inline-flex items-center min-h-11"
             style={{ fontSize: '1rem', letterSpacing: '-0.01em' }}
           >
             Seungjo Han
@@ -141,7 +141,7 @@ export default function Layout() {
                 className={`transition-colors text-sm ${
                   isActive(to, exact)
                     ? 'text-ink'
-                    : 'text-ink-2 hover:text-plum'
+                    : 'text-ink-2 hover:text-blue-deep'
                 }`}
               >
                 {label}
@@ -156,7 +156,7 @@ export default function Layout() {
             <div className="flex items-center -mr-3">
               <button
                 onClick={() => setSearchOpen(true)}
-                className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
+                className="text-ink-2 hover:text-blue-deep transition-colors flex items-center justify-center w-11 h-11"
                 aria-label="Search"
                 title="Search (⌘K)"
               >
@@ -165,7 +165,7 @@ export default function Layout() {
 
               <button
                 onClick={copyLink}
-                className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
+                className="text-ink-2 hover:text-blue-deep transition-colors flex items-center justify-center w-11 h-11"
                 aria-label="Copy link"
                 title="Copy link"
               >
@@ -179,23 +179,26 @@ export default function Layout() {
               visual separation, and any gap here would push three targets past
               the edge on a 375px screen. */}
           <div className="flex md:hidden items-center -mr-3">
+            {/* Closing the menu is not optional: both overlays render at once
+                otherwise, and dismissing search drops the reader back into a
+                nav they did not leave open. */}
             <button
-              onClick={() => setSearchOpen(true)}
-              className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
+              onClick={() => { setMobileOpen(false); setSearchOpen(true); }}
+              className="text-ink-2 hover:text-blue-deep transition-colors flex items-center justify-center w-11 h-11"
               aria-label="Search"
             >
               <Search size={18} />
             </button>
             <button
               onClick={copyLink}
-              className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
+              className="text-ink-2 hover:text-blue-deep transition-colors flex items-center justify-center w-11 h-11"
               aria-label="Copy link"
             >
               <Link2 size={18} />
             </button>
             <button
               onClick={() => setMobileOpen(v => !v)}
-              className="text-ink-2 hover:text-plum transition-colors flex items-center justify-center w-11 h-11"
+              className="text-ink-2 hover:text-blue-deep transition-colors flex items-center justify-center w-11 h-11"
               aria-label="Menu"
             >
               {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -213,13 +216,20 @@ export default function Layout() {
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="max-w-5xl mx-auto px-8 py-5 flex flex-col gap-4">
+              {/* This is the site's ONLY navigation on a phone, and each link
+                  used to render 20px tall — under half the 44px standard, on
+                  the one control a mobile visitor has to have. The height now
+                  comes from min-h-11 on a flex row rather than from the text
+                  box, so the type stays text-sm and only the hit area grows.
+                  gap-4 is gone for the same reason: the padding supplies the
+                  rhythm now, and keeping both made the drawer 100px taller. */}
+              <div className="max-w-5xl mx-auto px-8 py-2 flex flex-col">
                 {NAV_LINKS.map(({ to, label, exact }) => (
                   <Link
                     key={to}
                     to={to}
                     onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
-                    className={`text-sm transition-colors ${
+                    className={`flex items-center min-h-11 text-sm transition-colors ${
                       isActive(to, exact) ? 'text-ink' : 'text-ink-2'
                     }`}
                   >
@@ -273,13 +283,17 @@ export default function Layout() {
                 >
                   Pages
                 </p>
-                <nav className="flex flex-col gap-2.5">
+                {/* 44px rows on a phone, the old 21px + gap-2.5 on a pointer.
+                    Footer links measured 21px tall on every page — fine for a
+                    mouse, half the standard for a thumb. The height is scoped
+                    below sm: so the desktop footer's rhythm is unchanged. */}
+                <nav className="flex flex-col gap-0 sm:gap-2.5">
                   {FOOTER_PAGES.map(({ to, label }) => (
                     <Link
                       key={to}
                       to={to}
                       onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
-                      className="text-ink-2 hover:text-plum transition-colors"
+                      className="flex items-center min-h-11 sm:min-h-0 text-ink-2 hover:text-blue-deep transition-colors"
                       style={{ fontSize: '0.875rem' }}
                     >
                       {label}
@@ -296,14 +310,14 @@ export default function Layout() {
                 >
                   Connect
                 </p>
-                <nav className="flex flex-col gap-2.5">
+                <nav className="flex flex-col gap-0 sm:gap-2.5">
                   {FOOTER_CONNECT.map(({ href, label, external }) => (
                     <a
                       key={label}
                       href={href}
                       target={external ? '_blank' : undefined}
                       rel={external ? 'noopener noreferrer' : undefined}
-                      className="text-ink-2 hover:text-plum transition-colors"
+                      className="flex items-center min-h-11 sm:min-h-0 text-ink-2 hover:text-blue-deep transition-colors"
                       style={{ fontSize: '0.875rem' }}
                     >
                       {label}
