@@ -115,9 +115,18 @@ export default function Layout() {
       <AnchorNav />
 
       {/* ── HEADER ───────────────────────────────────────────────────────── */}
+      {/* Both states draw their divider with box-shadow, never border-b.
+          A border occupies layout: the header measured 65px with it and 64px
+          without, so the whole document changed height by 1px every time the
+          scroll threshold was crossed. That shifted content under the reader,
+          and it compounded against the search dialog's scroll lock — locking
+          the body reset scrollY to 0, the border came back, and each open/close
+          lost a pixel of scroll position. A shadow paints in the same place
+          without taking up space, so the rule stays put and only its colour
+          changes. Do not put border-b back on this element. */}
       <header
         className={`sticky top-0 z-40 bg-paper transition-shadow duration-300
-          ${scrolled ? 'shadow-[0_1px_0_rgba(0,0,0,0.08)]' : 'border-b border-rule'}`}
+          ${scrolled ? 'shadow-[0_1px_0_rgba(0,0,0,0.08)]' : 'shadow-[0_1px_0_var(--rule)]'}`}
       >
         <div className="max-w-5xl mx-auto px-8 h-16 flex items-center justify-between gap-6">
 
