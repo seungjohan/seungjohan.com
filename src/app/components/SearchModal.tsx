@@ -29,6 +29,51 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
     }
   }, [open]);
 
+  // ── Scroll lock ────────────────────────────────────────────────────────────
+  // Without this the article keeps scrolling under the dialog: on a phone any
+  // drag starting outside the input moves the page behind and the reader loses
+  // their place.
+  //
+  // `overflow: hidden` on the body alone is NOT enough — it was tried first and
+  // the page still scrolled. iOS Safari ignores it for touch scrolling, so the
+  // body has to actually leave the scroll flow via position: fixed, with the
+  // current offset held in `top` and restored on close.
+  //
+  // paddingRight compensates for the scrollbar the lock removes. Without it the
+  // page jumps sideways by the scrollbar width every time search opens on a
+  // desktop that draws classic scrollbars. It computes to 0 where scrollbars
+  // are overlays, so it costs nothing on mobile or macOS.
+  useEffect(() => {
+    if (!open) return;
+
+    const { body } = document;
+    const scrollY = window.scrollY;
+    const gutter = window.innerWidth - document.documentElement.clientWidth;
+    const previous = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      paddingRight: body.style.paddingRight,
+    };
+
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.left = '0';
+    body.style.right = '0';
+    if (gutter > 0) body.style.paddingRight = `${gutter}px`;
+
+    return () => {
+      body.style.position = previous.position;
+      body.style.top = previous.top;
+      body.style.left = previous.left;
+      body.style.right = previous.right;
+      body.style.paddingRight = previous.paddingRight;
+      // Restoring the offset has to be instant, or the page visibly rewinds.
+      window.scrollTo({ top: scrollY, behavior: 'instant' });
+    };
+  }, [open]);
+
   // Cmd+K shortcut
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -83,7 +128,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                   className="flex-1 outline-none text-gray-900 placeholder-gray-400 bg-transparent"
                   style={{ fontSize: '1rem' }}
                 />
-                <button onClick={onClose} className="text-gray-400 hover:text-plum transition-colors">
+                <button onClick={onClose} className="text-gray-400 hover:text-blue-deep transition-colors">
                   <X size={18} />
                 </button>
               </div>
@@ -99,7 +144,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                                    flex items-start gap-4 transition-colors group"
                       >
                         <div className="flex-1 min-w-0">
-                          <p className="text-gray-900 group-hover:text-plum truncate">
+                          <p className="text-gray-900 group-hover:text-blue-deep truncate">
                             {post.title}
                           </p>
                           <p className="text-sm text-gray-500 truncate mt-0.5">
@@ -108,7 +153,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                         </div>
                         <ArrowRight
                           size={16}
-                          className="text-gray-300 group-hover:text-plum flex-shrink-0 mt-1 transition-colors"
+                          className="text-gray-300 group-hover:text-blue-deep flex-shrink-0 mt-1 transition-colors"
                         />
                       </button>
                     </li>
@@ -125,7 +170,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
               {query.trim().length === 0 && (
                 <div className="px-5 py-4 text-xs text-gray-400 flex items-center justify-between">
                   <span>Search across all posts</span>
-                  <span className="flex items-center gap-1">
+                  {/* Touch devices have no ⌘, so the shortcut is a promise the
+                      hardware cannot keep. Hidden below sm rather than removed —
+                      it is still the fastest way in on a keyboard. */}
+                  <span className="hidden sm:flex items-center gap-1">
                     <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-gray-500">⌘</kbd>
                     <kbd className="px-1.5 py-0.5 bg-gray-100 rounded text-gray-500">K</kbd>
                     <span className="ml-1">to toggle</span>
