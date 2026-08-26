@@ -3,11 +3,33 @@
    sans the OS happened to resolve — SF on macOS, Segoe on Windows, Roboto on
    Android. It was a different site on every platform.
 
-   Two faces, split strictly by job:
-     serif  — reading and display. Long-form blog body, headlines, project
-              titles. A serif reads as a person writing rather than a product
-              surface, which is what this site is.
-     sans   — interface. Navigation, labels, metadata, dates, buttons.
+   Two faces, split by job:
+     serif  — display and structure. The wordmark, page titles, section
+              headings, item titles and lead paragraphs. A serif reads as a
+              person writing rather than a product surface, which is what this
+              site is, so it greets the reader at every entry point.
+     sans   — interface AND long-form reading. Navigation, labels, metadata,
+              dates, buttons, and the blog body.
+
+   The blog body is deliberately sans. Decided 26 Aug 2026 by the owner, after
+   looking at both rendered side by side. This line used to read "serif —
+   reading and display. Long-form blog body ...", which the code has never done:
+   .prose-content sets no font-family, so the body has always inherited
+   Instrument Sans from body. That was originally an inheritance accident — the
+   same one that was caught and fixed for section headings, see the note at
+   .prose-content h2 in blog.css — but it is now a choice.
+
+   The reason, recorded so it is not re-litigated: at 1.1875rem / 1.65 over a
+   ~73-character measure, the sans is the more comfortable read on a backlit
+   screen for a 12-minute post. Newsreader sets denser at the same size and its
+   stroke contrast reads heavier over that length. The serif still carries every
+   heading and title above the body, so the authored voice frames the piece and
+   then hands off.
+
+   Do NOT "fix" the blog body to serif on the grounds that it looks like the
+   inheritance default. It looks like that because it started that way; it stays
+   that way on purpose. If it is ever revisited, set .prose-content's
+   font-family explicitly rather than relying on inheritance either way.
 
    Loaded via <link> in root.tsx rather than @import here: an @import inside a
    stylesheet cannot start downloading until the stylesheet itself has parsed,
