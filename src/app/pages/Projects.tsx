@@ -103,7 +103,7 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
   return (
     <div
       id={`project-${project.slug}`}
-      className="border border-gray-200 rounded-2xl overflow-hidden hover:border-blue-deep transition-colors"
+      className="border border-gray-200 rounded-2xl overflow-hidden hover:border-plum transition-colors"
       style={{ scrollMarginTop: '90px' }}
     >
       {/* Cover image — the Link wraps ONLY the image. The gallery controls are
@@ -199,8 +199,8 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
               onClick={() => onTagClick(tag)}
               className={`px-3 py-1 rounded-full text-xs transition-colors border ${
                 selectedTags.includes(tag)
-                  ? 'bg-navy text-white border-navy hover:bg-blue hover:border-blue'
-                  : 'bg-white text-gray-500 border-gray-200 hover:border-blue-deep hover:text-blue-deep'
+                  ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
+                  : 'bg-white text-gray-500 border-gray-200 hover:border-plum hover:text-plum'
               }`}
             >
               {tag}
@@ -215,7 +215,7 @@ function ProjectCard({ project, selectedTags, onTagClick, index }: {
           </h2>
           <Link
             to={`/projects/${project.slug}`}
-            className="inline-flex items-center min-h-11 sm:min-h-0 gap-1.5 text-sm text-gray-500 hover:text-blue-deep transition-colors flex-shrink-0 mt-1"
+            className="inline-flex items-center min-h-11 sm:min-h-0 gap-1.5 text-sm text-gray-500 hover:text-plum transition-colors flex-shrink-0 mt-1"
           >
             View project <ArrowRight size={13} />
           </Link>
@@ -353,10 +353,10 @@ export default function Projects() {
               href={`#project-${project.slug}`}
               className="group grid gap-1 sm:grid-cols-[12rem_1fr] sm:gap-6"
             >
-              <span className="block text-ink group-hover:text-blue-deep group-hover:underline underline-offset-4" style={{ fontSize: '0.92rem', fontWeight: 500 }}>
+              <span className="block text-ink group-hover:text-plum group-hover:underline underline-offset-4" style={{ fontSize: '0.92rem', fontWeight: 500 }}>
                 {project.title}
               </span>
-              <span className="block text-gray-500 leading-relaxed group-hover:text-blue-deep transition-colors" style={{ fontSize: '0.82rem' }}>
+              <span className="block text-gray-500 leading-relaxed group-hover:text-plum transition-colors" style={{ fontSize: '0.82rem' }}>
                 {project.description}
               </span>
             </a>
@@ -377,8 +377,8 @@ export default function Projects() {
               onClick={() => setTag(kw)}
               className={`inline-flex items-center min-h-11 sm:min-h-0 px-4 py-1.5 rounded-full border transition-colors ${
                 selectedTags.includes(kw)
-                  ? 'bg-navy text-white border-navy hover:bg-blue hover:border-blue'
-                  : 'bg-white text-gray-500 border-gray-200 hover:border-blue-deep hover:text-blue-deep'
+                  ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
+                  : 'bg-white text-gray-500 border-gray-200 hover:border-plum hover:text-plum'
               }`}
               style={{ fontSize: '0.8rem' }}
             >
@@ -409,7 +409,7 @@ export default function Projects() {
             </p>
             <button
               onClick={() => setSearchParams({})}
-              className="text-sm text-blue hover:text-blue-deep transition-colors underline underline-offset-4"
+              className="text-sm text-blue hover:text-plum transition-colors underline underline-offset-4"
             >
               Clear filter
             </button>
@@ -503,7 +503,7 @@ export default function Projects() {
             <a
               href="mailto:seungjohan.kr@gmail.com"
               className="inline-flex items-center min-h-11 gap-2 px-5 py-2.5 bg-navy text-white
-                         rounded-full text-sm hover:bg-blue transition-colors"
+                         rounded-full text-sm hover:bg-plum transition-colors"
             >
               <Mail size={14} />
               Email Me
@@ -513,7 +513,7 @@ export default function Projects() {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center min-h-11 gap-2 px-5 py-2.5 border border-gray-200
-                         text-gray-700 rounded-full text-sm hover:border-blue-deep hover:text-blue-deep transition-colors"
+                         text-gray-700 rounded-full text-sm hover:border-plum hover:text-plum transition-colors"
             >
               <Linkedin size={14} />
               LinkedIn

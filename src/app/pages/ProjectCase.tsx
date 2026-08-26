@@ -91,7 +91,7 @@ export default function ProjectCase() {
     return (
       <div className="max-w-2xl mx-auto px-6 py-24 text-center">
         <p className="text-gray-500 mb-4">Project not found.</p>
-        <Link to="/projects" className="text-blue hover:text-blue-deep transition-colors underline underline-offset-4 text-sm">
+        <Link to="/projects" className="text-blue hover:text-plum transition-colors underline underline-offset-4 text-sm">
           ← Back to Projects
         </Link>
       </div>
@@ -105,7 +105,7 @@ export default function ProjectCase() {
         <Link
           to="/projects"
           className="inline-flex items-center min-h-11 sm:min-h-0 gap-1.5 text-sm text-gray-500
-                     hover:text-blue-deep transition-colors"
+                     hover:text-plum transition-colors"
         >
           <ArrowLeft size={14} /> Back to Projects
         </Link>
@@ -179,7 +179,7 @@ export default function ProjectCase() {
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-blue underline underline-offset-4 hover:text-blue-deep transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm text-blue underline underline-offset-4 hover:text-plum transition-colors"
                 >
                   {project.url}
                   <ExternalLink size={13} />
@@ -298,7 +298,7 @@ export default function ProjectCase() {
             {prev ? (
               <Link to={`/projects/${prev.slug}`} className="group max-w-[45%] inline-flex flex-col justify-center min-h-11">
                 <span className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Previous</span>
-                <span className="block text-ink group-hover:text-blue-deep group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
+                <span className="block text-ink group-hover:text-plum group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
                   {prev.title}
                 </span>
               </Link>
@@ -308,7 +308,7 @@ export default function ProjectCase() {
             {next && (
               <Link to={`/projects/${next.slug}`} className="group max-w-[45%] text-right inline-flex flex-col justify-center min-h-11">
                 <span className="block text-xs uppercase tracking-wider text-gray-500 mb-1">Next</span>
-                <span className="block text-ink group-hover:text-blue-deep group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
+                <span className="block text-ink group-hover:text-plum group-hover:underline underline-offset-4" style={{ fontSize: '0.95rem' }}>
                   {next.title}
                 </span>
               </Link>

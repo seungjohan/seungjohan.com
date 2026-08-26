@@ -13,12 +13,52 @@
    Rules this encodes:
    - Every grey is neutral. No warm cast, no cool cast. If a colour looks warm on
      this site it is either the accent or the painting, and both are deliberate.
-   - Two colours carry meaning, and the split is by STATE, not by element.
+   - TWO colours carry meaning, and the split is by STATE, not by depth.
      --blue is the resting colour of a link: "this is a link." --plum is intent:
      selection, hover, and active states — "you are touching this right now."
      A link therefore travels blue -> plum on contact. Nothing decorative uses
      either. The single deliberate exception is the pull-quote bar, documented
      at the blockquote rule in blog.css.
+
+       --blue       #4364a5  a link at rest, and focus rings.      5.83:1
+       --plum       #954c7e  intent — hover, active, selection, and
+                             the two places the site states something
+                             in colour rather than responding.      5.81:1
+       --navy       #2a3255  filled areas, and ":visited" in post
+                             bodies.                               12.46:1
+
+     History, 18–25 Aug 2026. Plum was the accent from 18 Aug. On 20 Aug it was
+     replaced by --blue-deep #204173 on the argument that blue is the correct
+     choice on the record's own terms: 41.6% of the 1987 sleeve against the
+     mauve's 14.6%, lifted off the cover unmodified, and an exact 180°
+     complement with the sleeve's gold, which the mauve only manages at 81°.
+
+     Reverted to plum on 25 Aug by the owner, after looking. Three things
+     decided it, and they are recorded here so this is not re-litigated:
+
+       1. The brief was to use the album's COMBINATIONS, not one album colour.
+          Plum keeps all three of the record's chromatic areas in play — gold
+          40.9%, blue 41.6%, mauve 14.6%. Blue-deep retired the mauve and left
+          the palette a single hue family plus gold. Blue stays at rest either
+          way, so gold's 180° complement is safe in both; see the note at
+          --gold, which is load-bearing on blue being present, not on blue
+          being the intent colour.
+       2. --blue-deep measured dE 11.7 from --navy. That is close enough that
+          the hero's italic read as darker text rather than as an accent, and
+          the note at --navy below had already predicted the collision in
+          prose before it was measured.
+       3. Hover shift from --blue fell to dE 16.6, against plum's 37.6. Most
+          readers would not consciously register the state change.
+
+     The cost of plum, recorded honestly: 5.81:1 against blue-deep's 10.17:1,
+     and #954c7e is the sleeve's mauve darkened along its own hue to clear AA
+     rather than lifted unmodified. On literal fidelity to a single pixel
+     value, blue-deep was the better answer. On the relationship the record
+     actually uses — blue as the field, mauve on top of it — plum is.
+
+     Do not read plum as a "visited link" inversion. Links at rest are --blue
+     and :visited is --navy; plum is never persistent. It appears only under
+     the cursor, on one link at a time, and not at all on touch.
    - Labels and roles carry no colour. They are --ink-2 grey and are separated by
      size and case instead. This is what --umber used to do.
    - --ink-2 replaces gray-400 for text. gray-400 measured ~2.5:1 on white and
@@ -112,7 +152,20 @@
      All four were compared pinned to the same 5.8:1 so hue was the only
      variable. To go back to plum links: --prose-content a to --plum, its hover
      to --plum-lt, and :visited to --blue. */
+  /* The drag highlight, back to the pale plum on 25 Aug 2026 with the rest of
+     the accent. It was #dfe5f1 (the same job in the album's blue, h220 at L*91)
+     for the five days blue-deep was the accent. The two are within 0.15 of each
+     other for legibility — --ink measures 14.43:1 on this and 14.28:1 on the
+     blue — so this reverted on hue alone, to stay with --plum. */
   --select: #f0e2ec;
+
+  /* ACTIVE — the accent, 18–20 Aug and again from 25 Aug 2026.
+     --plum is the sleeve's mauve,
+     #be7faa at h319 darkened to clear AA. The note below is the full argument
+     for it.
+     To go to blue instead: --plum -> --blue-deep across src/, and
+     --select -> #dfe5f1. Both tokens stay defined precisely so this is a search
+     and replace rather than a re-derivation, in either direction. */
   --plum: #954c7e;
   --plum-lt: var(--navy);
 
@@ -166,6 +219,39 @@
   --blue-rule: #9aaed6;
   --blue-line: #cad5ea;
   --blue-pale: #f2f5fa;
+
+  /* RETIRED, 25 Aug 2026 — kept defined, used nowhere. Ran as the accent
+     20–25 Aug. The full argument for it is below and is deliberately preserved,
+     because it is a good argument that lost on a different question than the
+     one it answers: it is right about which single colour is most faithful to
+     the record, and the brief turned out to be about the record's colour
+     COMBINATIONS. See the history note at the top of this file. Do not reach
+     for it in new code.
+
+     EXPERIMENT, 20 Aug 2026 — blue-focused accent.
+     --blue-deep is the album's OWN type colour: the record prints its titles in
+     #204173, and it is already measured at 10.17:1 in the --ink note above,
+     where it was considered as a substrate and rejected on cost. As an accent
+     rather than a substrate that cost disappears: it touches two elements.
+
+     What it is for. The two places purple appeared at REST, rather than under
+     a cursor:
+       1. the hero italic on Home ("what it costs")
+       2. the pull-quote bar in blog.css
+     Both were --blue-deep for those five days, which made blue the colour the
+     site stated things in and left --plum doing one job only: intent. Both are
+     back on --plum as of 25 Aug, so purple again appears both at rest in those
+     two places and under the cursor everywhere else.
+
+     This bends the rule three declarations up, which says blue never colours a
+     heading. The rule's PURPOSE is that a reader must always know what is
+     clickable, and the two exceptions do not threaten it: a 64px serif italic
+     inside an h1, and a 2px bar beside a quotation, are not confusable with an
+     inline underlined link. The rule as written is about reading flow; these
+     sit outside it. That argument did not survive looking at the page — the
+     hero italic read as darker text rather than as an accent, at dE 11.7 from
+     --navy — and this comment is the record of why it was tried. */
+  --blue-deep: #204173;
 
   --font-size: 16px;
   --background: #ffffff;
@@ -257,6 +343,7 @@
   --color-gold: var(--gold);
   --color-navy: var(--navy);
   --color-blue: var(--blue);
+  --color-blue-deep: var(--blue-deep);
   --font-serif: var(--font-serif-stack);
   --font-sans: var(--font-sans-stack);
 

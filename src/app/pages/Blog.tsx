@@ -57,7 +57,7 @@ export default function Blog() {
       <div className="mb-12 flex flex-wrap gap-2">
         <button
           onClick={() => setSearchParams({})}
-          className={`px-4 py-1.5 rounded-full text-sm transition-colors border ${
+          className={`inline-flex items-center min-h-11 sm:min-h-0 px-4 py-1.5 rounded-full text-sm transition-colors border ${
             selectedTags.length === 0
               ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
               : 'bg-white text-gray-600 border-gray-200 hover:border-plum hover:text-plum'
@@ -69,7 +69,7 @@ export default function Blog() {
           <button
             key={tag}
             onClick={() => toggleTag(tag)}
-            className={`px-4 py-1.5 rounded-full text-sm transition-colors border ${
+            className={`inline-flex items-center min-h-11 sm:min-h-0 px-4 py-1.5 rounded-full text-sm transition-colors border ${
               selectedTags.includes(tag)
                 ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
                 : 'bg-white text-gray-600 border-gray-200 hover:border-plum hover:text-plum'
@@ -116,7 +116,12 @@ export default function Blog() {
                         <button
                           key={tag}
                           onClick={e => { e.stopPropagation(); toggleTag(tag); }}
-                          className="text-xs text-gray-500 hover:text-plum transition-colors"
+                          // 16px tall as written — under WCAG 2.2's 24px floor,
+                          // and these are real controls (they toggle the filter)
+                          // sitting on top of a clickable card, so a miss doesn't
+                          // do nothing, it opens the post. py-3.5 -my-3.5 buys the
+                          // hit area back without moving the meta row.
+                          className="inline-flex items-center py-3.5 -my-3.5 text-xs text-gray-500 hover:text-plum transition-colors"
                         >
                           {tag}
                         </button>

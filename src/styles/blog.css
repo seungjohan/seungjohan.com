@@ -146,9 +146,9 @@
             color: #111827;
             border-color: #d1d5db;
           }
-          /* Headings are ink at rest and plum on hover. They are links (they copy
-             an anchor), but colouring them at rest would put purple on every
-             heading in the post, so the colour only appears on intent. */
+          /* Headings are ink at rest and --plum on hover. They are links
+             (they copy an anchor), but colouring them at rest would put the
+             accent on every heading in the post, so it only appears on intent. */
           .article-title-anchor {
             color: inherit;
             text-decoration: none;
@@ -187,7 +187,7 @@
              a reader's history. Colour is all this needs.
 
              Ordering matters: :visited sits after :link and before :hover, so a
-             followed link still turns plum under the cursor. */
+             followed link still turns --plum under the cursor. */
           .prose-content a:visited {
             color: var(--navy);
           }
@@ -303,12 +303,16 @@
             }
           }
           /* The quote bar is the one structural mark that carries the accent.
-             It is a documented exception to "purple means clickable": a pulled
+             It is a documented exception to "the accent means clickable": a pulled
              quote is the author raising their voice, and it is rare enough on a
              page that the accent still reads as an event. Was #d1d5db, a grey
              that belonged to no palette. */
           .prose-content blockquote {
             position: relative;
+            /* Back on var(--plum) as of 25 Aug 2026. It was var(--blue-deep)
+               for five days; see the retired --blue-deep block in
+               theme.css — purple is retired; the accent is the album's own
+               type blue. */
             border-left: 2px solid var(--plum);
             padding: 0.15rem 0 0.15rem 1rem;
             margin: 1.5rem 0;
@@ -375,7 +379,7 @@
           .prose-content .blog-index-list li {
             margin-bottom: 0.55rem;
           }
-          /* Index entries hovered to plum, whole row at once. The nested strong
+          /* Index entries hover to --plum, whole row at once. The nested strong
              inherits rather than setting its own colour, otherwise the lead of
              each entry stays black while the rest of the row changes. */
           .prose-content .blog-index-link {
@@ -415,7 +419,7 @@
              here is a photo credit — "Photo by X on Unsplash" — which is an
              attribution the reader rarely wants and never needs pulled out of
              the page. Colouring those would spend the accent on the least
-             important text in the post and put a row of purple under every
+             important text in the post and put a row of accent colour under every
              image. The underline is kept so they are still identifiably links
              without relying on colour. */
           .prose-content figcaption a,

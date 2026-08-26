@@ -94,7 +94,7 @@ export default function Home() {
               >
                 My work →
               </Link>
-              <Link to="/about" className="text-ink-2 hover:text-plum transition-colors">
+              <Link to="/about" className="inline-flex items-center py-3 -my-3 text-ink-2 hover:text-plum transition-colors">
                 About me →
               </Link>
             </div>
@@ -122,7 +122,7 @@ export default function Home() {
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2">
             Projects
           </h2>
-          <Link to="/projects" className="text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
+          <Link to="/projects" className="inline-flex items-center py-3 -my-3 text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
             All projects →
           </Link>
         </div>
@@ -161,7 +161,7 @@ export default function Home() {
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2">
             Writing
           </h2>
-          <Link to="/blog" className="text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
+          <Link to="/blog" className="inline-flex items-center py-3 -my-3 text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
             All posts →
           </Link>
         </div>
@@ -207,28 +207,28 @@ export default function Home() {
             not fit a 375px screen, so wrapping orphaned GitHub onto a line of
             its own. A deliberate column reads better than an accidental 2+1 and
             separates the tap targets. */}
-        <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 text-[0.9375rem]">
+        <div className="flex flex-col items-start gap-0 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 text-[0.9375rem]">
           <a
             href="mailto:seungjohan.kr@gmail.com"
-            className="text-ink border-b border-rule pb-0.5 hover:text-plum hover:border-plum transition-colors"
+            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-plum transition-colors group"
           >
-            seungjohan.kr@gmail.com
+            <span className="border-b border-rule pb-0.5 group-hover:border-plum transition-colors">seungjohan.kr@gmail.com</span>
           </a>
           <a
             href="https://www.linkedin.com/in/seungjohan/"
             target="_blank"
             rel="noreferrer"
-            className="text-ink border-b border-rule pb-0.5 hover:text-plum hover:border-plum transition-colors"
+            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-plum transition-colors group"
           >
-            LinkedIn
+            <span className="border-b border-rule pb-0.5 group-hover:border-plum transition-colors">LinkedIn</span>
           </a>
           <a
             href="https://github.com/seungjohan"
             target="_blank"
             rel="noreferrer"
-            className="text-ink border-b border-rule pb-0.5 hover:text-plum hover:border-plum transition-colors"
+            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-plum transition-colors group"
           >
-            GitHub
+            <span className="border-b border-rule pb-0.5 group-hover:border-plum transition-colors">GitHub</span>
           </a>
         </div>
       </section>
