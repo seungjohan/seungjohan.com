@@ -231,6 +231,8 @@ function renderInlineMarkdown(value: string) {
     // those still resolve inside a marked run. Deliberately non-greedy on '}'
     // so two marks in one paragraph do not merge into one.
     .replace(/\{mark=([^}]+)\}/g, '<mark class="claim">$1</mark>')
+    // ==text== is the same highlight in the common Markdown spelling.
+    .replace(/==([^=\n]+)==/g, '<mark class="claim">$1</mark>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/__([^_]+)__/g, '<strong>$1</strong>')
     .replace(/(?<![\w*])_([^_\n]+?)_(?![\w*])/g, '<em>$1</em>')

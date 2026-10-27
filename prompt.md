@@ -101,3 +101,10 @@ Going forward, new sessions (Claude Code, opencode, etc.) should append records 
 - Asked whether an outside observer could discover that admin address just by looking at the code
 - Asked what `ADMIN_SESSION_SECRET` specifically is/does
 - Asked to update `log.md`/`prompt.md` with this conversation before proceeding to actually set `ADMIN_PASSWORD`/`ADMIN_SESSION_SECRET` on Vercel
+
+## prompt 2026-10-26 (no PRD version)
+**Date:** 2026-10-26 (Claude Code session)
+
+- Asked whether it is better to connect the separate GitHub-hosted web resume to this site — advised linking, not merging; parked in `docs/BACKLOG.md`
+- Asked to change the colour decision to match the `konnellkelly` project, colour the Home titles (blog titles, project titles, the "Building something where ambiguity is the hard part?" heading) and rename "Writing" to "Blog"
+- Asked whether the project keeps a version log; agreed to add a per-session `log/` folder like konnellkelly's, and to keep the prompt log and similar files up to date too, not only a version file

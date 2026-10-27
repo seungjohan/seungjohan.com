@@ -185,6 +185,15 @@
      removed, re-open this choice rather than leaving gold stranded. */
   --gold: #fac255;
 
+  /* Matched to konnellkelly v2.46 (23 Oct 2026), by the owner's call, 26 Oct
+     2026. Both sampled from the same 유재하 cover: --album-blue is the
+     lower-left blue and colours the Home titles; --hover is its pale tint and
+     replaces --plum as the hover colour. --hover measures ~1.9:1 on white, so
+     it is only ever a transient state, never resting text. Selection is
+     --album-blue with white text, as on konnellkelly. */
+  --album-blue: #4152b2;
+  --hover: #afb9f4;
+
   /* ── Album blue ──────────────────────────────────────────────────────────
      Blue is the field on the record — 41.6% of the 1987 sleeve, the ground
      everything else sits on. On this site it plays the same role: it is the
@@ -215,7 +224,7 @@
      heading, or an unvisited link. That is the one move that would leave a
      reader unsure which colour means clickable. */
   --navy: #2a3255;
-  --blue: #4364a5;
+  --blue: #4152b2; /* was #4364a5; unified with --album-blue 27 Oct 2026 (colour roles A) */
   --blue-rule: #9aaed6;
   --blue-line: #cad5ea;
   --blue-pale: #f2f5fa;
@@ -344,6 +353,8 @@
   --color-navy: var(--navy);
   --color-blue: var(--blue);
   --color-blue-deep: var(--blue-deep);
+  --color-album-blue: var(--album-blue);
+  --color-hover: var(--hover);
   --font-serif: var(--font-serif-stack);
   --font-sans: var(--font-sans-stack);
 
@@ -394,7 +405,7 @@
      want. --select is light enough to take --ink on top and purple enough to
      read as deliberate. */
   ::selection {
-    background: var(--select);
+    background: var(--hover);
     color: var(--ink);
   }
 

@@ -156,7 +156,7 @@
             transition: color 0.15s;
           }
           .article-title-anchor:hover {
-            color: var(--plum);
+            color: var(--album-blue);
           }
           .anchor-heading-text {
             min-width: 0;
@@ -189,11 +189,11 @@
              Ordering matters: :visited sits after :link and before :hover, so a
              followed link still turns --plum under the cursor. */
           .prose-content a:visited {
-            color: var(--navy);
+            color: var(--blue);
           }
           .prose-content a:hover,
           .prose-content a:visited:hover {
-            color: var(--plum);
+            color: var(--album-blue);
           }
           /* Bold inside a link takes the link's colour. Without this, a link
              written as [**text**](url) is painted by .prose-content strong and
@@ -209,7 +209,7 @@
             transition: color 0.15s;
           }
           .prose-content .anchor-heading .anchor-heading-text:hover {
-            color: var(--plum);
+            color: var(--album-blue);
           }
           /* Link preview card. Only for a link that occupies its own block.
              FIXED SIZE, deliberately: the card is always --card-h tall and the
@@ -233,7 +233,7 @@
             transition: border-color 0.15s, box-shadow 0.15s;
           }
           .prose-content .link-preview:hover {
-            border-color: var(--plum);
+            border-color: var(--album-blue);
             box-shadow: 0 1px 10px rgba(22, 22, 26, 0.07);
           }
           .prose-content .link-preview-thumb {
@@ -273,7 +273,7 @@
             overflow: hidden;
           }
           .prose-content .link-preview:hover .link-preview-title {
-            color: var(--plum);
+            color: var(--album-blue);
           }
           .prose-content .link-preview-desc {
             font-size: 0.78rem;
@@ -390,7 +390,7 @@
           }
           .prose-content .blog-index-link:hover,
           .prose-content .blog-index-link:hover strong {
-            color: var(--plum);
+            color: var(--album-blue);
           }
           .prose-content .blog-index-link strong {
             font-weight: 600;
@@ -543,7 +543,9 @@
 
           /* The claim mark — {mark=...} in the source. This is the site's one
              piece of emphasis that is neither bold nor a link, reserved for the
-             single sentence a post is actually arguing. Gold rather than the
+             single sentence a post is actually arguing. Pale blue (--hover) since
+             27 Oct 2026, colour roles A: pale blue is backgrounds only, never
+             text. It was --gold before that. Not the
              accent on purpose: --plum means "clickable", and a highlight is not
              clickable, so reusing it here would make the accent ambiguous.
 
@@ -554,10 +556,10 @@
              than one in a post; if a page has several, the claim is not sharp
              enough yet. */
           .prose-content mark.claim {
-            background: var(--gold);
+            background: var(--hover);
             color: var(--ink);
             padding: 1px 0;
-            box-shadow: 0 0 0 2px var(--gold);
+            box-shadow: 0 0 0 2px var(--hover);
             border-radius: 1px;
           }
           /* Bold and links keep their own colour inside a mark rather than

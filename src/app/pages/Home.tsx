@@ -90,11 +90,11 @@ export default function Home() {
               <Link
                 to="/projects"
                 className="inline-flex items-center gap-2 bg-navy text-paper font-medium
-                           px-5 py-3 rounded-sm hover:bg-plum transition-colors"
+                           px-5 py-3 rounded-sm hover:bg-album-blue transition-colors"
               >
                 My work →
               </Link>
-              <Link to="/about" className="inline-flex items-center py-3 -my-3 text-ink-2 hover:text-plum transition-colors">
+              <Link to="/about" className="inline-flex items-center py-3 -my-3 text-ink-2 hover:text-album-blue transition-colors">
                 About me →
               </Link>
             </div>
@@ -122,7 +122,7 @@ export default function Home() {
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2">
             Projects
           </h2>
-          <Link to="/projects" className="inline-flex items-center py-3 -my-3 text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
+          <Link to="/projects" className="inline-flex items-center py-3 -my-3 text-[0.8125rem] text-ink-2 hover:text-album-blue transition-colors">
             All projects →
           </Link>
         </div>
@@ -134,7 +134,7 @@ export default function Home() {
             className="group block py-7 border-b border-rule first:border-t"
           >
             <div className="flex items-baseline justify-between gap-6">
-              <h3 className="font-serif text-2xl font-medium tracking-[-0.012em] text-ink group-hover:text-plum transition-colors">
+              <h3 className="font-serif text-2xl font-medium tracking-[-0.012em] text-ink group-hover:text-album-blue transition-colors">
                 {project.title}
               </h3>
               <span className="text-xs text-ink-2 whitespace-nowrap tracking-wide">
@@ -151,7 +151,7 @@ export default function Home() {
         ))}
       </section>
 
-      {/* ── Writing — images live here and only here ──────────────────────
+      {/* ── Blog — images live here and only here ──────────────────────
           The page had no images at all, which is why every section looked like
           every other one. These covers are real photographs, consistent in kind,
           and the only colour on the site. Text-dense work then a visual writing
@@ -159,9 +159,9 @@ export default function Home() {
       <section className="py-16 border-t border-rule">
         <div className="flex items-baseline justify-between gap-8 mb-10">
           <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-ink-2">
-            Writing
+            Blog
           </h2>
-          <Link to="/blog" className="inline-flex items-center py-3 -my-3 text-[0.8125rem] text-ink-2 hover:text-plum transition-colors">
+          <Link to="/blog" className="inline-flex items-center py-3 -my-3 text-[0.8125rem] text-ink-2 hover:text-album-blue transition-colors">
             All posts →
           </Link>
         </div>
@@ -182,7 +182,7 @@ export default function Home() {
                 {formatDate(post.date)}
                 {post.tags[0] ? ` · ${post.tags[0]}` : ''}
               </p>
-              <h3 className="font-serif text-[1.1875rem] font-medium leading-snug tracking-[-0.01em] text-ink mb-1.5 group-hover:text-plum transition-colors">
+              <h3 className="font-serif text-[1.1875rem] font-medium leading-snug tracking-[-0.01em] text-ink mb-1.5 group-hover:text-album-blue transition-colors">
                 {post.title}
               </h3>
               <p className="text-sm leading-relaxed text-ink-2">{post.excerpt}</p>
@@ -210,25 +210,33 @@ export default function Home() {
         <div className="flex flex-col items-start gap-0 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 text-[0.9375rem]">
           <a
             href="mailto:seungjohan.kr@gmail.com"
-            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-plum transition-colors group"
+            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-album-blue transition-colors group"
           >
-            <span className="border-b border-rule pb-0.5 group-hover:border-plum transition-colors">seungjohan.kr@gmail.com</span>
+            <span className="border-b border-rule pb-0.5 group-hover:border-album-blue transition-colors">seungjohan.kr@gmail.com</span>
           </a>
           <a
             href="https://www.linkedin.com/in/seungjohan/"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-plum transition-colors group"
+            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-album-blue transition-colors group"
           >
-            <span className="border-b border-rule pb-0.5 group-hover:border-plum transition-colors">LinkedIn</span>
+            <span className="border-b border-rule pb-0.5 group-hover:border-album-blue transition-colors">LinkedIn</span>
           </a>
           <a
             href="https://github.com/seungjohan"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-plum transition-colors group"
+            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-album-blue transition-colors group"
           >
-            <span className="border-b border-rule pb-0.5 group-hover:border-plum transition-colors">GitHub</span>
+            <span className="border-b border-rule pb-0.5 group-hover:border-album-blue transition-colors">GitHub</span>
+          </a>
+          <a
+            href="https://seungjohan.github.io/resume/"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center min-h-11 sm:min-h-0 text-ink hover:text-album-blue transition-colors group"
+          >
+            <span className="border-b border-rule pb-0.5 group-hover:border-album-blue transition-colors">Resume</span>
           </a>
         </div>
       </section>

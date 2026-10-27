@@ -59,8 +59,8 @@ export default function Blog() {
           onClick={() => setSearchParams({})}
           className={`inline-flex items-center min-h-11 sm:min-h-0 px-4 py-1.5 rounded-full text-sm transition-colors border ${
             selectedTags.length === 0
-              ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
-              : 'bg-white text-gray-600 border-gray-200 hover:border-plum hover:text-plum'
+              ? 'bg-navy text-white border-navy hover:bg-album-blue hover:border-album-blue'
+              : 'bg-white text-gray-600 border-gray-200 hover:border-album-blue hover:text-album-blue'
           }`}
         >
           All
@@ -71,8 +71,8 @@ export default function Blog() {
             onClick={() => toggleTag(tag)}
             className={`inline-flex items-center min-h-11 sm:min-h-0 px-4 py-1.5 rounded-full text-sm transition-colors border ${
               selectedTags.includes(tag)
-                ? 'bg-navy text-white border-navy hover:bg-plum hover:border-plum'
-                : 'bg-white text-gray-600 border-gray-200 hover:border-plum hover:text-plum'
+                ? 'bg-navy text-white border-navy hover:bg-album-blue hover:border-album-blue'
+                : 'bg-white text-gray-600 border-gray-200 hover:border-album-blue hover:text-album-blue'
             }`}
           >
             {tag}
@@ -97,7 +97,7 @@ export default function Blog() {
                 }}
               >
                 <h2
-                  className="font-serif text-gray-900 group-hover:text-plum mb-2 transition-colors"
+                  className="font-serif text-gray-900 group-hover:text-album-blue mb-2 transition-colors"
                   style={{ fontSize: '1.1rem', fontWeight: 400 }}
                 >
                   {post.title}
@@ -121,7 +121,7 @@ export default function Blog() {
                           // sitting on top of a clickable card, so a miss doesn't
                           // do nothing, it opens the post. py-3.5 -my-3.5 buys the
                           // hit area back without moving the meta row.
-                          className="inline-flex items-center py-3.5 -my-3.5 text-xs text-gray-500 hover:text-plum transition-colors"
+                          className="inline-flex items-center py-3.5 -my-3.5 text-xs text-gray-500 hover:text-album-blue transition-colors"
                         >
                           {tag}
                         </button>

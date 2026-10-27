@@ -12,7 +12,6 @@ const project: ProjectData = {
     '/project-images/travel-cp_1.jpeg',
     '/project-images/travel-cp_2.png',
     '/project-images/travel-cp_3.jpeg',
-    '/project-images/travel-cp_4.jpeg',
     '/project-images/travel-cp_5.jpg',
     '/project-images/travel-cp_6.png',
     '/project-images/travel-cp_7.gif',
