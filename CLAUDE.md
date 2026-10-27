@@ -148,8 +148,15 @@ this file.
 
 ## Current work
 
-`docs/plans/next-checklist.md` — remaining tasks, with the owner's own stat-audit
-task at the top.
+`docs/BACKLOG.md` — **the tracker for every improvement idea.** Standing
+instruction from the owner: whenever he asks for a feature, product, or design
+improvement, add it there in the same turn, with its source and status. It also
+records settled design decisions and the rejected options, because he revisits
+them. Read it before proposing anything — the answer may already be parked with
+a reason.
+
+`docs/plans/next-checklist.md` — remaining tasks from the 2026-07-27 review,
+with the owner's own stat-audit task at the top.
 `docs/plans/2026-07-27-seo-and-site-hardening.md` — the review that produced them.
 
 ## Skill routing
