@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect } from 'react';
 import { Links, Meta, Outlet, Scripts } from 'react-router';
 import { MotionConfig } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 import '../styles/index.css';
 
 const GA_ID = 'G-3F73D31SGZ';
@@ -74,6 +75,7 @@ export function Layout({ children }: { children: ReactNode }) {
           />
         </noscript>
         {children}
+        <Analytics />
         <AnalyticsScripts />
         <Scripts />
       </body>
